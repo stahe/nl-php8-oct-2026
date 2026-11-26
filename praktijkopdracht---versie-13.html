@@ -1,0 +1,1852 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot PHP8 aan de hand van voorbeelden">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-php8-oct-2026/praktijkopdracht---versie-13.html">
+      
+      
+        <link rel="prev" href="praktijkopdracht---versie-12.html">
+      
+      
+        <link rel="next" href="conclusie.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>24. Praktijkopdracht – versie 13 - Inleiding tot PHP8 aan de hand van voorbeelden</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot PHP8 aan de hand van voorbeelden";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#24-praktijkopdracht-versie-13" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot PHP8 aan de hand van voorbeelden" class="md-header__button md-logo" aria-label="Inleiding tot PHP8 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot PHP8 aan de hand van voorbeelden
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              24. Praktijkopdracht – versie 13
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-php8-oct-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot PHP8 aan de hand van voorbeelden" class="md-nav__button md-logo" aria-label="Inleiding tot PHP8 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot PHP8 aan de hand van voorbeelden
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-php8-oct-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-ontwikkelomgeving-inrichten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Een ontwikkelomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-basis-van-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. De basis van PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versies-1-en-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Toepassingsopdracht – versies 1 en 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-klassen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. De klassen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="excepties-en-fouten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Excepties en fouten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-oefening---versie-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Praktische oefening – versie 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="traits.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingen-in-lagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Toepassingen in lagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopgave---versie-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Toepassingsopgave – versie 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="het-dbms-mysql-gebruiken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Het DBMS MySQL gebruiken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-oefening---versie-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Praktische oefening – versie 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsoefening---versie-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Toepassingsoefening – versie 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkopdracht---versie-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Praktijkopdracht – versie 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="netwerkfuncties.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Netwerkfuncties
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webservices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Webservices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkopdracht---versie-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Praktijkopdracht – versie 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkoefening---versie-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Praktijkoefening – Versie 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsoefening---versie-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Toepassingsoefening – versie 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="xml-documenten-verwerken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. XML-documenten verwerken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-oefening---versie-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Praktische oefening – versie 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkopdracht---versie-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Praktijkopdracht – versie 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Praktijkopdracht – versie 13
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="praktijkopdracht---versie-13.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Praktijkopdracht – versie 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#241-het-probleem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.1. Het probleem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#242-de-nieuwe-mapstructuur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2. De nieuwe mapstructuur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#243-codewijzigingen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3. Codewijzigingen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24.3. Codewijzigingen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2431-het-configuratiebestand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3.1. Het configuratiebestand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2432-de-hoofdcontroller-publicmainphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3.2. De hoofdcontroller [public/main.php]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2433-de-banner-van-de-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3.3. De banner van de views
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#244-het-bestand-htaccess-van-de-applicatie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.4. Het bestand [.htaccess] van de applicatie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24.4. Het bestand [.htaccess] van de applicatie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2441-curl-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.4.1. [curl]-tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#245-in-productie-de-documentroot-is-de-map-public" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.5. In productie: de documentroot is de map [public]
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="24-praktijkopdracht-versie-13">24. <span style="color: #2e74b5">Praktijkopdracht – versie 13</span></h1>
+<p>Versie 13 brengt weinig wijzigingen met zich mee: ze beveiligt de toegang tot de bestanden van de applicatie. Ze voegt geen nieuwe functionaliteit toe: de acties, de JSON-, XML- en HTML-antwoorden en de views zijn dezelfde als in versie 12. Wat is veranderd, is de bestandsstructuur op schijf en de configuratie van de server <em>[Apache]</em>.</p>
+<h2 id="241-het-probleem">24.1. <span style="color: #2e74b5">Het probleem</span></h2>
+<p>In de PHP 7-cursus kon u de URL van het configuratiebestand van versie 12 opvragen en toonde de browser het. Dit bestand <em>[config.json]</em> bevat echter gevoelige informatie, zoals de inloggegevens van de gebruikers die de applicatie mogen gebruiken. Het mag niet toegankelijk zijn voor gebruikers.</p>
+<p>In onze versie 12 is dit bestand al beschermd: het staat in de map <em>[Data]</em>, waartoe het bestand <em>[.htaccess]</em> —geïntroduceerd met versie 8— de toegang weigert (de directive <strong><em>[Require all denied]</em></strong>). Deze bescherming wordt echter per geval toegepast: we blokkeren alleen wat we specifiek hebben uitgekozen om te blokkeren, en al het andere wordt geserveerd. Toch zijn er nog veel dingen die niet getoond mogen worden. De browser kan bijvoorbeeld rechtstreeks een view opvragen, zonder via de hoofdcontroller te gaan:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>&gt; curl -i http://localhost/php8-oct-2026/scripts-web/tax/version-12/Views/view-tax-calculation.php
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>HTTP/1.1 200 OK
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>Server: Apache/2.4.58
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>X-Powered-By: PHP/8.5.11
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>Vary: Accept-Encoding
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>Content-Length: 1017
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>Content-Type: text/html; charset=UTF-8
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>&lt;br /&gt;
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>&lt;b&gt;Warning&lt;/b&gt;:  Undefined variable $request in &lt;b&gt;.../php8-oct-2026/scripts-web/tax/version-12/Views/view-tax-calculation.php&lt;/b&gt; on line &lt;b&gt;9&lt;/b&gt;&lt;br /&gt;
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>&lt;br /&gt;
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>&lt;b&gt;Warning&lt;/b&gt;:  Undefined variable $content in &lt;b&gt;.../php8-oct-2026/scripts-web/tax/version-12/Views/view-tax-calculation.php&lt;/b&gt; on line &lt;b&gt;9&lt;/b&gt;&lt;br /&gt;
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>&lt;br /&gt;
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>&lt;b&gt;Fatal error&lt;/b&gt;:  Uncaught TypeError: getModelForThisView(): Argument #1 ($request) must be of type Symfony\Component\HttpFoundation\Request, null given, called in .../php8-oct-2026/scripts-web/tax/version-12/Views/view-tax-calculation.php on line 9 and defined in .../php8-oct-2026/scripts-web/tax/version-12/Views/view-tax-calculation.php:11
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a>Stack trace:
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>#0 .../php8-oct-2026/scripts-web/tax/version-12/Views/view-tax-calculation.php(9): getModelForThisView(NULL, NULL)
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>#1 {main}
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a>  thrown in &lt;b&gt;.../php8-oct-2026/scripts-web/tax/version-12/Views/view-tax-calculation.php&lt;/b&gt; on line &lt;b&gt;11&lt;/b&gt;&lt;br /&gt;
+</code></pre></div></td></tr></table></div>
+<p>De view wordt buiten de context uitgevoerd: de variabelen die normaal door de klasse <em>[HtmlResponse]</em> worden geleverd, bestaan niet. Omdat <em>[Laragon]</em> is geconfigureerd voor ontwikkeling (directive <strong><em>[display_errors=On]</em></strong> van PHP), worden foutmeldingen naar de browser gestuurd. Ze onthullen de bestandspaden op de server, evenals de namen van de gebruikte functies en klassen: allemaal nuttige informatie voor iemand die de applicatie wil aanvallen. Secundaire controllers, responsklassen en de klassen van de lagen <em>[business]</em> en <em>[dao]</em> kunnen eveneens met een eenvoudige URL worden uitgevoerd. Hier definiëren ze slechts een klasse, maar er is geen garantie dat dit altijd het geval zal zijn.</p>
+<p>Ernstiger: de hele map <em>[php8-oct-2026]</em> van de cursus staat in de map <em>[www]</em> van <em>[Laragon]</em>. De bestanden van de consolescripts zijn ook via het web toegankelijk, hoewel niemand eraan heeft gedacht ze te beschermen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span>
+<span class="normal"><a href="#__codelineno-1-18">18</a></span>
+<span class="normal"><a href="#__codelineno-1-19">19</a></span>
+<span class="normal"><a href="#__codelineno-1-20">20</a></span>
+<span class="normal"><a href="#__codelineno-1-21">21</a></span>
+<span class="normal"><a href="#__codelineno-1-22">22</a></span>
+<span class="normal"><a href="#__codelineno-1-23">23</a></span>
+<span class="normal"><a href="#__codelineno-1-24">24</a></span>
+<span class="normal"><a href="#__codelineno-1-25">25</a></span>
+<span class="normal"><a href="#__codelineno-1-26">26</a></span>
+<span class="normal"><a href="#__codelineno-1-27">27</a></span>
+<span class="normal"><a href="#__codelineno-1-28">28</a></span>
+<span class="normal"><a href="#__codelineno-1-29">29</a></span>
+<span class="normal"><a href="#__codelineno-1-30">30</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>&gt; curl -i http://localhost/php8-oct-2026/scripts-console/tax/version-05/Data/database.json
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>HTTP/1.1 200 OK
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>Server: Apache/2.4.58
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>Last-Modified: Thu, 01 Oct 2026 15:46:08 GMT
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>ETag: "39f-65cc950791217"
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>Accept-Ranges: bytes
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a>Content-Length: 927
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a>Content-Type: application/json
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a>{
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a>    "dsn": "mysql:host=localhost;dbname=dbtaxes-2019;charset=utf8mb4",
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a>    "id": "admtaxes",
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a>    "pwd": "pwdtaxes",
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a>    "tableBrackets": "tbbrackets",
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a>    "colId": "id",
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a>    "colLimits": "limits",
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a>    "colCoeffR": "coeffr",
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a>    "colCoeffN": "coeffn",
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a>    "tableConstants": "tbconstants",
+<a id="__codelineno-1-20" name="__codelineno-1-20"></a>    "colHalfShareQfCeiling": "halfShareQfCeiling",
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a>    "colSingleIncomeCeilingForReduction": "singleIncomeCeilingForReduction",
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a>    "colCoupleIncomeCeilingForReduction": "coupleIncomeCeilingForReduction",
+<a id="__codelineno-1-23" name="__codelineno-1-23"></a>    "colHalfShareReductionValue": "halfShareReductionValue",
+<a id="__codelineno-1-24" name="__codelineno-1-24"></a>    "colSingleDiscountCeiling": "singleDiscountCeiling",
+<a id="__codelineno-1-25" name="__codelineno-1-25"></a>    "colCoupleDiscountCeiling": "coupleDiscountCeiling",
+<a id="__codelineno-1-26" name="__codelineno-1-26"></a>    "colSingleTaxCeilingForDiscount": "singleTaxCeilingForDiscount",
+<a id="__codelineno-1-27" name="__codelineno-1-27"></a>    "colCoupleTaxCeilingForDiscount": "coupleTaxCeilingForDiscount",
+<a id="__codelineno-1-28" name="__codelineno-1-28"></a>    "colTenPercentAllowanceMax": "tenPercentAllowanceMax",
+<a id="__codelineno-1-29" name="__codelineno-1-29"></a>    "colTenPercentAllowanceMin": "tenPercentAllowanceMin"
+<a id="__codelineno-1-30" name="__codelineno-1-30"></a>}
+</code></pre></div></td></tr></table></div>
+<p>Iedereen kan de gebruikersnaam en het wachtwoord van de databasegebruiker <em>[dbtaxes-2019]</em> lezen. De servers van versie 8 tot en met 12 gebruiken dit bestand echter, of het equivalent ervan.</p>
+<p>De juiste aanpak is de omgekeerde: standaard alles blokkeren en vervolgens alleen expliciet toestaan wat van buitenaf toegankelijk moet zijn. Voor onze applicatie hoeven slechts drie bestanden toegankelijk te zijn:</p>
+<ul>
+<li><em>[main.php]</em>, de hoofdcontroller, die alle verzoeken ontvangt;</li>
+<li><em>[index.php]</em>, het toegangspunt van de HTML-applicatie, dat doorverwijst naar <em>[main.php]</em>;</li>
+<li>de afbeelding <em>[logo.jpg]</em>, die de browser met een HTTP-verzoek opvraagt wanneer hij de banner van de view toont.</li>
+</ul>
+<h2 id="242-de-nieuwe-mapstructuur">24.2. <span style="color: #2e74b5">De nieuwe mapstructuur</span></h2>
+<p>We kopiëren de map <em>[scripts-web/tax/version-12] en plakken die als [scripts-web/tax/version-13]</em> en herorganiseren vervolgens de bestanden:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span>
+<span class="normal"><a href="#__codelineno-2-20">20</a></span>
+<span class="normal"><a href="#__codelineno-2-21">21</a></span>
+<span class="normal"><a href="#__codelineno-2-22">22</a></span>
+<span class="normal"><a href="#__codelineno-2-23">23</a></span>
+<span class="normal"><a href="#__codelineno-2-24">24</a></span>
+<span class="normal"><a href="#__codelineno-2-25">25</a></span>
+<span class="normal"><a href="#__codelineno-2-26">26</a></span>
+<span class="normal"><a href="#__codelineno-2-27">27</a></span>
+<span class="normal"><a href="#__codelineno-2-28">28</a></span>
+<span class="normal"><a href="#__codelineno-2-29">29</a></span>
+<span class="normal"><a href="#__codelineno-2-30">30</a></span>
+<span class="normal"><a href="#__codelineno-2-31">31</a></span>
+<span class="normal"><a href="#__codelineno-2-32">32</a></span>
+<span class="normal"><a href="#__codelineno-2-33">33</a></span>
+<span class="normal"><a href="#__codelineno-2-34">34</a></span>
+<span class="normal"><a href="#__codelineno-2-35">35</a></span>
+<span class="normal"><a href="#__codelineno-2-36">36</a></span>
+<span class="normal"><a href="#__codelineno-2-37">37</a></span>
+<span class="normal"><a href="#__codelineno-2-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>scripts-web/tax/version-13
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>├── .htaccess
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>├── Config
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>│   ├── config.json
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>│   ├── database.json
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>│   └── vhost-tax-v13.conf
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>├── Controllers
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>│   └── (the secondary controllers of version 12)
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a>├── Entities
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a>│   ├── Action.php
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a>│   ├── ControllerResult.php
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a>│   ├── Database.php
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a>│   ├── ResponseType.php
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a>│   ├── Simulation.php
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a>│   ├── TaxAdminData.php
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a>│   └── TaxException.php
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a>├── Logs
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a>│   └── logs.txt
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a>├── Model
+<a id="__codelineno-2-20" name="__codelineno-2-20"></a>│   ├── InterfaceServerBusiness.php
+<a id="__codelineno-2-21" name="__codelineno-2-21"></a>│   ├── InterfaceServerDao.php
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a>│   ├── ServerBusiness.php
+<a id="__codelineno-2-23" name="__codelineno-2-23"></a>│   ├── ServerDao.php
+<a id="__codelineno-2-24" name="__codelineno-2-24"></a>│   └── ServerDaoWithSession.php
+<a id="__codelineno-2-25" name="__codelineno-2-25"></a>├── Responses
+<a id="__codelineno-2-26" name="__codelineno-2-26"></a>│   └── (the response classes of version 12)
+<a id="__codelineno-2-27" name="__codelineno-2-27"></a>├── Utilities
+<a id="__codelineno-2-28" name="__codelineno-2-28"></a>│   ├── Logger.php
+<a id="__codelineno-2-29" name="__codelineno-2-29"></a>│   ├── SendAdminMail.php
+<a id="__codelineno-2-30" name="__codelineno-2-30"></a>│   ├── Utilities.php
+<a id="__codelineno-2-31" name="__codelineno-2-31"></a>│   └── XmlUtilities.php
+<a id="__codelineno-2-32" name="__codelineno-2-32"></a>├── Views
+<a id="__codelineno-2-33" name="__codelineno-2-33"></a>│   └── (the views of version 12, without the logo)
+<a id="__codelineno-2-34" name="__codelineno-2-34"></a>└── public
+<a id="__codelineno-2-35" name="__codelineno-2-35"></a>    ├── Resources
+<a id="__codelineno-2-36" name="__codelineno-2-36"></a>    │   └── logo.jpg
+<a id="__codelineno-2-37" name="__codelineno-2-37"></a>    ├── index.php
+<a id="__codelineno-2-38" name="__codelineno-2-38"></a>    └── main.php
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>in <em>[public]</em>, de enige map die via het web toegankelijk is. Deze bevat de twee scripts <em>[index.php, main.php]</em> en, in de map <em>[Resources]</em>, de afbeelding <em>[logo.jpg]</em>. De naam <em>[public]</em> is die welke de huidige PHP-frameworks (Symfony, Laravel) voor ditzelfde doel gebruiken;</li>
+<li>in <em>[Config]</em>de configuratiebestanden: <em>[config.json]</em> (voorheen <em>[Data/config.json]</em>) en <em>[database.json]</em>, de databaseconfiguratie die in versie 8 uit de map <em>[Data]</em> was overgenomen. Het bestand <em>[vhost-tax-v13.conf]</em> wordt aan het einde van het hoofdstuk gepresenteerd;</li>
+<li>in <em>[Logs]</em>het logbestand, dat in de map <em>[Data]</em> stond;</li>
+<li>en in <em>[Model]</em>de klassen van de lagen <em>[business]</em> en <em>[dao]</em> van de server. Tot nu toe werden ze geladen uit de mappen van versie 8 en 9. Ze zijn nu gekopieerd naar de map van versie 13, samen met de onderdelen <em>[TaxException, TaxAdminData, Database]</em> (versie 5) en de hulpprogramma’s <em>[Logger, SendAdminMail]</em> (versie 9), <em>[XmlUtilities]</em> (versie 11) en <em>[Utilities]</em> (versie 5). De map <em>[version-13]</em> bevat dus de volledige applicatie: dit is de enige map die naar een productieserver zou worden gekopieerd, zonder afhankelijk te zijn van mappen van andere versies;</li>
+<li>de map <em>[Tests]</em> van versie 12, die de testpagina’s voor de views bevatte, is niet opgenomen: deze pagina’s zouden toch niet meer via het web toegankelijk zijn.</li>
+</ul>
+<p>De namen van deze bestanden veranderen niet, en hun inhoud evenmin, op drie uitzonderingen na die we zo bespreken. Alleen de Composer-bibliotheek <em>[vendor]</em> blijft op de oorspronkelijke plaats, in de hoofdmap van de map <em>[php8-oct-2026]</em>.</p>
+<h2 id="243-codewijzigingen">24.3. <span style="color: #2e74b5">Codewijzigingen</span></h2>
+<h3 id="2431-het-configuratiebestand">24.3.1. <span style="color: #1f4d78">Het configuratiebestand</span></h3>
+<p>Het bestand <em>[Config/config.json]</em> wordt als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span>
+<span class="normal"><a href="#__codelineno-3-26">26</a></span>
+<span class="normal"><a href="#__codelineno-3-27">27</a></span>
+<span class="normal"><a href="#__codelineno-3-28">28</a></span>
+<span class="normal"><a href="#__codelineno-3-29">29</a></span>
+<span class="normal"><a href="#__codelineno-3-30">30</a></span>
+<span class="normal"><a href="#__codelineno-3-31">31</a></span>
+<span class="normal"><a href="#__codelineno-3-32">32</a></span>
+<span class="normal"><a href="#__codelineno-3-33">33</a></span>
+<span class="normal"><a href="#__codelineno-3-34">34</a></span>
+<span class="normal"><a href="#__codelineno-3-35">35</a></span>
+<span class="normal"><a href="#__codelineno-3-36">36</a></span>
+<span class="normal"><a href="#__codelineno-3-37">37</a></span>
+<span class="normal"><a href="#__codelineno-3-38">38</a></span>
+<span class="normal"><a href="#__codelineno-3-39">39</a></span>
+<span class="normal"><a href="#__codelineno-3-40">40</a></span>
+<span class="normal"><a href="#__codelineno-3-41">41</a></span>
+<span class="normal"><a href="#__codelineno-3-42">42</a></span>
+<span class="normal"><a href="#__codelineno-3-43">43</a></span>
+<span class="normal"><a href="#__codelineno-3-44">44</a></span>
+<span class="normal"><a href="#__codelineno-3-45">45</a></span>
+<span class="normal"><a href="#__codelineno-3-46">46</a></span>
+<span class="normal"><a href="#__codelineno-3-47">47</a></span>
+<span class="normal"><a href="#__codelineno-3-48">48</a></span>
+<span class="normal"><a href="#__codelineno-3-49">49</a></span>
+<span class="normal"><a href="#__codelineno-3-50">50</a></span>
+<span class="normal"><a href="#__codelineno-3-51">51</a></span>
+<span class="normal"><a href="#__codelineno-3-52">52</a></span>
+<span class="normal"><a href="#__codelineno-3-53">53</a></span>
+<span class="normal"><a href="#__codelineno-3-54">54</a></span>
+<span class="normal"><a href="#__codelineno-3-55">55</a></span>
+<span class="normal"><a href="#__codelineno-3-56">56</a></span>
+<span class="normal"><a href="#__codelineno-3-57">57</a></span>
+<span class="normal"><a href="#__codelineno-3-58">58</a></span>
+<span class="normal"><a href="#__codelineno-3-59">59</a></span>
+<span class="normal"><a href="#__codelineno-3-60">60</a></span>
+<span class="normal"><a href="#__codelineno-3-61">61</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">    </span><span class="nt">"databaseFilename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Config/database.json"</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">    </span><span class="nt">"dependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">        </span><span class="s2">"Entities/TaxException.php"</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">        </span><span class="s2">"Entities/TaxAdminData.php"</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">        </span><span class="s2">"Entities/Database.php"</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="w">        </span><span class="s2">"Utilities/Utilities.php"</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="w">        </span><span class="s2">"Model/InterfaceServerDao.php"</span><span class="p">,</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="w">        </span><span class="s2">"Model/ServerDao.php"</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="w">        </span><span class="s2">"Model/ServerDaoWithSession.php"</span><span class="p">,</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="w">        </span><span class="s2">"Model/InterfaceServerBusiness.php"</span><span class="p">,</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="w">        </span><span class="s2">"Model/ServerBusiness.php"</span><span class="p">,</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="w">        </span><span class="s2">"Utilities/Logger.php"</span><span class="p">,</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="w">        </span><span class="s2">"Utilities/SendAdminMail.php"</span><span class="p">,</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="w">        </span><span class="s2">"Utilities/XmlUtilities.php"</span><span class="p">,</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="w">        </span><span class="s2">"Entities/Simulation.php"</span><span class="p">,</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span class="w">        </span><span class="s2">"Entities/ControllerResult.php"</span><span class="p">,</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="w">        </span><span class="s2">"Entities/Action.php"</span><span class="p">,</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="w">        </span><span class="s2">"Entities/ResponseType.php"</span><span class="p">,</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="w">        </span><span class="s2">"Responses/InterfaceResponse.php"</span><span class="p">,</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a><span class="w">        </span><span class="s2">"Responses/ParentResponse.php"</span><span class="p">,</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a><span class="w">        </span><span class="s2">"Responses/JsonResponse.php"</span><span class="p">,</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a><span class="w">        </span><span class="s2">"Responses/XmlResponse.php"</span><span class="p">,</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a><span class="w">        </span><span class="s2">"Responses/HtmlResponse.php"</span><span class="p">,</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a><span class="w">        </span><span class="s2">"Controllers/InterfaceController.php"</span><span class="p">,</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26"></a><span class="w">        </span><span class="s2">"Controllers/InitSessionController.php"</span><span class="p">,</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27"></a><span class="w">        </span><span class="s2">"Controllers/AuthenticateUserController.php"</span><span class="p">,</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28"></a><span class="w">        </span><span class="s2">"Controllers/CalculateTaxController.php"</span><span class="p">,</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="w">        </span><span class="s2">"Controllers/ListSimulationsController.php"</span><span class="p">,</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30"></a><span class="w">        </span><span class="s2">"Controllers/DeleteSimulationController.php"</span><span class="p">,</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31"></a><span class="w">        </span><span class="s2">"Controllers/EndSessionController.php"</span><span class="p">,</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32"></a><span class="w">        </span><span class="s2">"Controllers/DisplayTaxCalculationController.php"</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34"></a><span class="w">    </span><span class="nt">"users"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36"></a><span class="w">            </span><span class="nt">"login"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37"></a><span class="w">            </span><span class="nt">"passwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40"></a><span class="w">    </span><span class="nt">"adminMail"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41"></a><span class="w">        </span><span class="nt">"smtp-server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost"</span><span class="p">,</span>
+<a id="__codelineno-3-42" name="__codelineno-3-42"></a><span class="w">        </span><span class="nt">"smtp-port"</span><span class="p">:</span><span class="w"> </span><span class="mi">1025</span><span class="p">,</span>
+<a id="__codelineno-3-43" name="__codelineno-3-43"></a><span class="w">        </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"guest@localhost"</span><span class="p">,</span>
+<a id="__codelineno-3-44" name="__codelineno-3-44"></a><span class="w">        </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"guest@localhost"</span><span class="p">,</span>
+<a id="__codelineno-3-45" name="__codelineno-3-45"></a><span class="w">        </span><span class="nt">"subject"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tax calculation server crash"</span><span class="p">,</span>
+<a id="__codelineno-3-46" name="__codelineno-3-46"></a><span class="w">        </span><span class="nt">"tls"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-3-47" name="__codelineno-3-47"></a><span class="w">        </span><span class="nt">"attachments"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<a id="__codelineno-3-48" name="__codelineno-3-48"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-3-49" name="__codelineno-3-49"></a><span class="w">    </span><span class="nt">"logsFilename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Logs/logs.txt"</span><span class="p">,</span>
+<a id="__codelineno-3-50" name="__codelineno-3-50"></a><span class="w">    </span><span class="nt">"redis"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-51" name="__codelineno-3-51"></a><span class="w">        </span><span class="nt">"scheme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tcp"</span><span class="p">,</span>
+<a id="__codelineno-3-52" name="__codelineno-3-52"></a><span class="w">        </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span>
+<a id="__codelineno-3-53" name="__codelineno-3-53"></a><span class="w">        </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">6379</span>
+<a id="__codelineno-3-54" name="__codelineno-3-54"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-3-55" name="__codelineno-3-55"></a><span class="w">    </span><span class="nt">"views"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-56" name="__codelineno-3-56"></a><span class="w">        </span><span class="nt">"view-authentication.php"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">700</span><span class="p">,</span><span class="w"> </span><span class="mi">221</span><span class="p">,</span><span class="w"> </span><span class="mi">400</span><span class="p">],</span>
+<a id="__codelineno-3-57" name="__codelineno-3-57"></a><span class="w">        </span><span class="nt">"view-tax-calculation.php"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">341</span><span class="p">,</span><span class="w"> </span><span class="mi">350</span><span class="p">,</span><span class="w"> </span><span class="mi">800</span><span class="p">],</span>
+<a id="__codelineno-3-58" name="__codelineno-3-58"></a><span class="w">        </span><span class="nt">"view-simulations-list.php"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">]</span>
+<a id="__codelineno-3-59" name="__codelineno-3-59"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-3-60" name="__codelineno-3-60"></a><span class="w">    </span><span class="nt">"view-errors"</span><span class="p">:</span><span class="w"> </span><span class="s2">"view-errors.php"</span>
+<a id="__codelineno-3-61" name="__codelineno-3-61"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regel 2: het databaseconfiguratiebestand staat nu in de map <em>[Config]</em> van de applicatie;</li>
+<li>Regels 3–33: alle bestanden van de applicatie staan in de mappen van versie 13. De paden zijn relatief ten opzichte van de hoofdmap van de applicatie, de map <em>[version-13]</em>;</li>
+<li>regel 49: het logbestand staat in de map <em>[Logs]</em>.</li>
+</ul>
+<h3 id="2432-de-hoofdcontroller-publicmainphp">24.3.2. <span style="color: #4f81bd"><span style="color: #1f4d78">De hoofdcontroller </span><em>[public/main.php]</em></span></h3>
+<p>De hoofdcontroller is verplaatst naar de map <em>[public]</em>. Er zijn slechts twee regels gewijzigd:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-14" name="__codelineno-4-14"></a><span class="x">// PHP-fouten worden niet naar de client gestuurd (ze gaan naar het logboek van de webserver)</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a><span class="x">ini_set("display_errors", "0");</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a><span class="x">// de hoofdmap van de applicatie, bovenliggend aan de map [public]: de paden van het configuratiebestand zijn relatief ten opzichte van deze map</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="x">const ROOT_DIRECTORY = __DIR__ . "/..";</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a><span class="x">// pad van het configuratiebestand</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a><span class="x">const CONFIG_FILENAME = ROOT_DIRECTORY . "/Config/config.json";</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a>
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a><span class="x">// autoloader van Composer (Symfony, Predis)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a><span class="x">require_once ROOT_DIRECTORY . "/../../../vendor/autoload.php";</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 18: de constante <em>[ROOT_DIRECTORY]</em> verwijst nog steeds naar de hoofdmap van de applicatie, waartegen de paden in het bestand <em>[config.json]</em> zijn gedefinieerd. Omdat het script nu in de map <em>[public]</em> staat, is deze hoofdmap de bovenliggende map van <strong><em>[__DIR__]</em></strong>. U kunt niet <strong><em>[dirname(__DIR__)]</em></strong> schrijven: de waarde van een constante die met <em>[const]</em> is gedeclareerd, moet een constante expressie zijn en een functieaanroep is dat niet. De samenvoeging van <strong><em>[__DIR__]</em></strong> (een constante) en een string is wel een constante expressie;</li>
+<li>regel 20: het nieuwe pad naar het configuratiebestand;</li>
+<li>regel 23: deze regel verandert niet: het pad naar de Composer-loader is relatief ten opzichte van de hoofdmap van de applicatie, die altijd <em>[scripts-web/tax/version-13]</em> is.</li>
+</ul>
+<p>Het script <em>[public/index.php]</em> is dat van versie 12. De doorverwijzing naar de relatieve URL <em>[main.php?action=init-session&amp;type=html]</em> blijft juist, omdat <em>[index.php]</em> en <em>[main.php]</em> in dezelfde map staan.</p>
+<h3 id="2433-de-banner-van-de-views">24.3.3. <span style="color: #1f4d78">De banner van de views</span></h3>
+<p>De views blijven in de map <em>[Views]</em>, buiten de map <em>[public]</em>: ze worden door de klasse <em>[HtmlResponse]</em> met een pad op schijf ingesloten (<strong><em>[__DIR__ . &quot;/../Views/$view&quot;]</em></strong>) en worden niet door de browser opgevraagd. Alleen het fragment <em>[v-banner.php]</em> verandert, omdat het logo is verplaatst:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span>
+<span class="normal"><a href="#__codelineno-5-14">14</a></span>
+<span class="normal"><a href="#__codelineno-5-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="cp">&lt;?php</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="c1">// fragment: de bovenste banner van alle views</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="c1">// model: [$model-&gt;logo] (optioneel) - de URL van het logo, relatief ten opzichte van de URL van de weergegeven pagina [public/main.php]</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="cp">?&gt;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="x">&lt;!-- banner: een lichtgrijs kader met afgeronde hoeken --&gt;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="x">&lt;div class="p-4 my-4 bg-body-tertiary rounded-3"&gt;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="x">    &lt;div class="row align-items-center"&gt;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="x">        &lt;div class="col-md-4"&gt;</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="x">            &lt;img src="</span><span class="cp">&lt;?</span><span class="o">=</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$model</span><span class="o">-&gt;</span><span class="na">logo</span> <span class="o">??</span> <span class="s2">"Resources/logo.jpg"</span><span class="p">)</span> <span class="cp">?&gt;</span><span class="x">" alt="Cherry tree in bloom"&gt;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="x">        &lt;/div&gt;</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="x">        &lt;div class="col-md-8"&gt;</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="x">            &lt;h1&gt;Calculate your tax&lt;/h1&gt;</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="x">        &lt;/div&gt;</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="x">    &lt;/div&gt;</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15"></a><span class="x">&lt;/div&gt;</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 9: de URL van het logo is relatief ten opzichte van de URL van de getoonde pagina, die altijd die van de hoofdcontroller is, <em>[.../version-13/public/main.php]</em>. De browser vraagt dus de URL <em>[.../version-13/public/Resources/logo.jpg]</em> op.</li>
+</ul>
+<h2 id="244-het-bestand-htaccess-van-de-applicatie">24.4. <span style="color: #4f81bd"><span style="color: #2e74b5">Het bestand </span><em>[.htaccess]</em><span style="color: #2e74b5"> van de applicatie</span></span></h2>
+<p>Bij <em>[Laragon]</em> is de documentroot van de server <em>[Apache]</em> (directive <em>[DocumentRoot]</em>) de map <em>[www]</em>. Alles onder <em>[www]</em> is dus via een URL te benaderen, en in het bijzonder de hele map <em>[version-13]</em>. Om de toegang te beperken tot alles wat niet in de map <em>[public]</em> staat, gebruiken we één enkel bestand <em>[.htaccess]</em>, in de hoofdmap van de applicatie, binnen de map <em>[version-13]</em>. Merk op dat de directives in een bestand <em>[.htaccess]</em> gelden voor de map die het bevat en al zijn submappen. <em>[Laragon]</em> configureert <em>[Apache]</em> zo dat deze bestanden worden gelezen (directive <strong><em>[AllowOverride All]</em></strong>):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a># versie 13: alleen de map [public] van de applicatie is toegankelijk via het web
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a># (Apache 2.4 - de module [mod_rewrite] moet actief zijn, wat het geval is bij Laragon)
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a># geen weergave van de inhoud van mappen
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>Options -Indexes
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a># URL-herschrijving: de patronen worden vergeleken met het URL-pad relatief ten opzichte van de map [version-13]
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>RewriteEngine On
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a># de URL van de map van de applicatie [.../version-13/] wordt omgeleid naar de map [public]
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a># %1: het pad van de gevraagde URL, zonder de laatste /, vastgelegd door de voorwaarde [RewriteCond]
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>RewriteCond %{REQUEST_URI} ^(.*)/$
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>RewriteRule ^$ %1/public/ [R=302,L]
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a># elke andere URL die niet naar de map [public] of een van de bestanden daarin verwijst, wordt geweigerd (403 Forbidden)
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>RewriteRule !^public(/|$) - [F]
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen</p>
+<ul>
+<li>Regel 5: wanneer een URL een map aanwijst die geen standaarddocument heeft (<em>[index.php]</em>, <em>[index.html]</em>), kan <em>[Apache]</em> de lijst met bestanden in de map tonen. De directive <strong><em>[Options -Indexes]</em></strong> voorkomt dit;</li>
+<li>Regel 8: we gebruiken de module <em>[mod_rewrite]</em> van <em>[Apache]</em>, de module voor het herschrijven van URL’s, die standaard is ingeschakeld in <em>[Laragon]</em>. Een regel <em>[RewriteRule]</em> heeft de vorm <strong><em>[RewriteRule pattern substitution [options]]</em></strong>. In een bestand <em>[.htaccess]</em> wordt het patroon, een reguliere expressie, vergeleken met het pad van de opgevraagde URL ten opzichte van de map van het bestand <em>[.htaccess]</em>. Voor de URL <em>[http://localhost/php8-oct-2026/scripts-web/tax/version-13/Config/config.json]</em> is dit pad <em>[Config/config.json]</em>;</li>
+<li>Regels 11–12: de eerste regel verwerkt de URL van de applicatiemap <em>[.../version-13/]</em>, waarvan het relatieve pad leeg is (patroon: [^$]). Ze verwijst de browser door (optie <strong><em>[R=302]</em></strong>) naar de map <em>[public]</em> en stopt de verwerking van de regels (optie <strong><em>[L]</em></strong>, van “last”). De substitutie moet een volledig URL-pad zijn: dit wordt verkregen uit de variabele <em>[REQUEST_URI]</em> van <em>[Apache]</em>, het pad van de opgevraagde URL <em>[/php8-oct-2026/scripts-web/tax/version-13/]</em>. De voorwaarde <em>[RewriteCond]</em> vóór de regel vergelijkt deze variabele met de reguliere expressie <strong><em>[^(.*)/$]</em></strong>: het deel tussen haakjes, het pad zonder de afsluitende /, is dan in de regel beschikbaar onder de naam <strong><em>[%1]</em></strong>. Zo is het bestand <em>[.htaccess]</em> niet afhankelijk van de plaats van de applicatie in de map <em>[www]</em>;</li>
+<li>Regel 14: de tweede regel is van toepassing op elke URL waarvan het relatieve pad niet met <em>[public/]</em> begint en niet precies <em>[public]</em> is: dat is de betekenis van het teken <strong><em>[!]</em></strong> vóór het patroon. De substitutie <strong><em>[-]</em></strong> betekent “geen substitutie” en de optie <strong><em>[F]</em></strong> (van “forbidden”) zorgt ervoor dat <em>[Apache]</em> antwoordt met de code <em>[403 Forbidden]</em>. De URL <em>[.../version-13/public]</em>, zonder de afsluitende /, moet toegestaan blijven: <em>[Apache]</em> (module <em>[mod_dir]</em>) antwoordt daarop met een doorverwijzing naar <em>[.../version-13/public/]</em>.</li>
+</ul>
+<p>Dit bestand blokkeert ook de toegang tot zichzelf: het staat niet in de map <em>[public]</em>. Omdat het pad van een URL door <em>[Apache]</em> wordt genormaliseerd voordat de regels worden toegepast, wordt een URL zoals <em>[.../version-13/public/../Config/config.json] ook geweigerd.</em></p>
+<p>De PHP 7-cursus plaatste in elk van de te beschermen mappen een bestand <em>[.htaccess]</em> met de twee regels <strong><em>[order deny,allow]</em></strong> en <strong><em>[deny from all]</em></strong> . Dit is de syntaxis van <em>[Apache]</em> 2.2. <em>[Apache]</em> 2.4 accepteert die nu alleen nog via de compatibiliteitsmodule <em>[mod_access_compat]</em>, die op termijn zal verdwijnen. De syntaxis voor <em>[Apache]</em> 2.4 is <strong><em>[Require all denied]</em></strong>, die we sinds versie 8 gebruiken.</p>
+<p>Als u de module <em>[mod_rewrite]</em> niet wilt gebruiken, is een mogelijk alternatief het gebruik van twee bestanden <em>[.htaccess]</em> en de syntaxis <em>[Require]</em>:</p>
+<ul>
+<li>in de map <em>[version-13]</em> een bestand met de naam <em>[.htaccess]</em> met alleen de regel <strong><em>[Require all denied]</em></strong>: alles is verboden;</li>
+<li>in de map <em>[public]</em> een bestand met de naam <em>[.htaccess]</em> met alleen de regel <strong><em>[Require all granted]</em></strong>: de toegangsinstellingen van een submap overschrijven die van de bovenliggende map, en alle inhoud van <em>[public]</em> is toegestaan.</li>
+</ul>
+<p>Deze variant werkt ook, maar de URL <em>[.../version-13/]</em> wordt dan geweigerd in plaats van doorverwezen naar de map <em>[public]</em>.</p>
+<h3 id="2441-curl-tests">24.4.1. <span style="color: #4f81bd"><em>[curl]</em><span style="color: #1f4d78">-tests</span></span></h3>
+<p>Bestanden van de applicatie buiten de map <em>[public]</em> worden geweigerd:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>&gt; curl -I http://localhost/php8-oct-2026/scripts-web/tax/version-13/Config/config.json
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>HTTP/1.1 403 Forbidden
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>Server: Apache/2.4.58
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>Content-Type: text/html; charset=iso-8859-1
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a>&gt; curl -I http://localhost/php8-oct-2026/scripts-web/tax/version-13/Views/view-tax-calculation.php
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>HTTP/1.1 403 Forbidden
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>Server: Apache/2.4.58
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a>Content-Type: text/html; charset=iso-8859-1
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a>&gt; curl -I http://localhost/php8-oct-2026/scripts-web/tax/version-13/Logs/logs.txt
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a>HTTP/1.1 403 Forbidden
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a>Server: Apache/2.4.58
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a>Content-Type: text/html; charset=iso-8859-1
+</code></pre></div></td></tr></table></div>
+<p>De code <em>[403 Forbidden]</em> komt overeen met de tweede regel. Merk op dat de view <em>[view-tax-calculation.php]</em> niet eens is uitgevoerd. De bestanden in de map <em>[public]</em> worden wel geserveerd:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span>
+<span class="normal"><a href="#__codelineno-8-13">13</a></span>
+<span class="normal"><a href="#__codelineno-8-14">14</a></span>
+<span class="normal"><a href="#__codelineno-8-15">15</a></span>
+<span class="normal"><a href="#__codelineno-8-16">16</a></span>
+<span class="normal"><a href="#__codelineno-8-17">17</a></span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span>
+<span class="normal"><a href="#__codelineno-8-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>&gt; curl -i "http://localhost/php8-oct-2026/scripts-web/tax/version-13/public/main.php?action=init-session&amp;type=json"
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>HTTP/1.0 200 OK
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>Server: Apache/2.4.58
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>X-Powered-By: PHP/8.5.11
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>Cache-Control: max-age=0, private, must-revalidate
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>Set-Cookie: PHPSESSID=cf229e8b3c335cdf3e9e94f7919e8f9f; path=/
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a>Cache-Control: no-cache, private
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a>Connection: close
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a>Content-Type: application/json; charset=utf-8
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a>{"action":"init-session","status":700,"response":"session started with type [json]"}
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a>&gt; curl -I http://localhost/php8-oct-2026/scripts-web/tax/version-13/public/Resources/logo.jpg
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a>HTTP/1.1 200 OK
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a>Server: Apache/2.4.58
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a>Last-Modified: Thu, 01 Oct 2026 16:39:23 GMT
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a>ETag: "1410-65cca0eef010c"
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a>Accept-Ranges: bytes
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a>Content-Length: 5136
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a>Content-Type: image/jpeg
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 1–11: de hoofdcontroller antwoordt normaal: de JSON-sessie is gestart;</li>
+<li>regels 13–20: het logo wordt geserveerd (type <em>[image/jpeg]</em>).</li>
+</ul>
+<p>Ten slotte wordt de URL van de applicatie doorverwezen naar de map <em>[public]</em>, waarvan het script <em>[index.php]</em> op zijn beurt doorverwijst naar de hoofdcontroller:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-9-10">10</a></span>
+<span class="normal"><a href="#__codelineno-9-11">11</a></span>
+<span class="normal"><a href="#__codelineno-9-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>&gt; curl -I http://localhost/php8-oct-2026/scripts-web/tax/version-13/
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>HTTP/1.1 302 Found
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>Server: Apache/2.4.58
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>Location: http://localhost/php8-oct-2026/scripts-web/tax/version-13/public/
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>Content-Type: text/html; charset=iso-8859-1
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>&gt; curl -I http://localhost/php8-oct-2026/scripts-web/tax/version-13/public/
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a>HTTP/1.1 302 Found
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a>Server: Apache/2.4.58
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a>X-Powered-By: PHP/8.5.11
+<a id="__codelineno-9-11" name="__codelineno-9-11"></a>Location: main.php?action=init-session&amp;type=html
+<a id="__codelineno-9-12" name="__codelineno-9-12"></a>Content-Type: text/html; charset=UTF-8
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 4: de doorverwijzing van de eerste regel in het bestand <em>[.htaccess]</em>;</li>
+<li>regel 11: de doorverwijzing vanuit het script <em>[public/index.php]</em>.</li>
+</ul>
+<p>In een browser wordt de URL waarmee de HTML-applicatie wordt gestart <em>[http://localhost/php8-oct-2026/scripts-web/tax/version-13/]</em>. Na de twee doorverwijzingen verschijnt de authenticatiepagina, samen met het logo:</p>
+<p><img src="images/1000000000000500000001F41DA037C6.png" width="529" height="207" style="width:14cm;height:5.47cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000500000001F41DA037C6.png" /></p>
+<p>De applicatie werkt hetzelfde als die van versie 12. Hier is het scherm met de belastingberekening na een simulatie:</p>
+<p><img src="images/1000000000000500000002BC2D233DD6.png" width="529" height="289" style="width:14cm;height:7.655cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000500000002BC2D233DD6.png" /></p>
+<p>De URL’s die de JSON- en XML-clients opvragen, zijn gewijzigd: de hoofdcontroller is nu <em>[.../version-13/public/main.php]</em>. Om de JSON-client van versie 12 met de server van versie 13 te gebruiken, hoeft u alleen de sleutel <em>[urlServer]</em> in het configuratiebestand te wijzigen.</p>
+<h2 id="245-in-productie-de-documentroot-is-de-map-public">24.5. <span style="color: #4f81bd"><span style="color: #2e74b5">In productie: de documentroot is de map </span><em>[public]</em></span></h2>
+<p>Het bestand <em>[.htaccess]</em> is een oplossing die is afgestemd op <em>[Laragon]</em>, waar één enkele map, <em>[www]</em>, meerdere applicaties bevat. Op een productieserver is de aanpak anders: de map <em>[public]</em> wordt de documentroot van de site. De rest van de applicatie staat dan buiten de mappenstructuur van de website: geen enkele URL geeft er toegang toe en er zijn geen regels nodig. Dit is de organisatie die de PHP-frameworks aanbevelen.</p>
+<p>Bij <em>[Apache]</em> definieert u hiervoor een virtuele host, dat wil zeggen een extra website die door dezelfde server <em>[Apache]</em> wordt bediend. Het bestand <em>[Config/vhost-tax-v13.conf]</em> geeft een voorbeeld:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span>
+<span class="normal"><a href="#__codelineno-10-13">13</a></span>
+<span class="normal"><a href="#__codelineno-10-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a># een Apache-virtualhost waarvan de documentroot de map [public] van versie 13 is
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a># te plaatsen in de map [&lt;laragon&gt;/etc/apache2/sites-enabled] (paden aan te passen)
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a># de applicatie is dan toegankelijk op de URL [http://localhost:8013/]
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>Listen 8013
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a>&lt;VirtualHost *:8013&gt;
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a>    # de documentroot: alleen de inhoud van [public] is via het web toegankelijk
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a>    DocumentRoot "C:/laragon/www/php8-oct-2026/scripts-web/tax/version-13/public"
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a>    &lt;Directory "C:/laragon/www/php8-oct-2026/scripts-web/tax/version-13/public"&gt;
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a>        # geen te lezen bestand [.htaccess]: de configuratie staat hier
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a>        AllowOverride None
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a>        Options -Indexes
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a>        Require all granted
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a>    &lt;/Directory&gt;
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a>&lt;/VirtualHost&gt;
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 4: <em>[Apache]</em> luistert ook op poort 8013. Een virtuele host kan van andere worden onderscheiden door zijn poort, zoals hier, of door zijn naam (<em>[tax.test],</em> bijvoorbeeld). Door de poort te gebruiken hoeft u geen nieuwe hostnaam te declareren;</li>
+<li>Regels 5–14: de configuratie van de virtuele host die antwoordt op verzoeken die op poort 8013 binnenkomen;</li>
+<li>regel 7: de documentroot van deze site is de map <em>[public]</em> van versie 13. De URL <em>[http://localhost:8013/main.php]</em> verwijst dus naar het bestand <em>[public/main.php]</em>;</li>
+<li>Regels 8–13: de toegangsrechten voor de map <em>[public]</em>. <strong><em>[AllowOverride None]</em></strong> geeft <em>[Apache]</em> aan dat het niet naar <em>[.htaccess]</em>-bestanden hoeft te zoeken: de hele configuratie staat hier, wat ook sneller is.</li>
+</ul>
+<p>Plaats in <em>[Laragon]</em> zo’n bestand, met aangepaste paden naar de installatiemap van <em>[Laragon]</em>, in de map <em>[&lt;laragon&gt;/etc/apache2/sites-enabled]</em> en start <em>[Apache]</em> opnieuw op via het venster van <em>[Laragon]</em> (klik op de knop <em>[Stop]</em> en vervolgens op de knop <em>[Start All]</em> ). U krijgt dan:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span>
+<span class="normal"><a href="#__codelineno-11-12">12</a></span>
+<span class="normal"><a href="#__codelineno-11-13">13</a></span>
+<span class="normal"><a href="#__codelineno-11-14">14</a></span>
+<span class="normal"><a href="#__codelineno-11-15">15</a></span>
+<span class="normal"><a href="#__codelineno-11-16">16</a></span>
+<span class="normal"><a href="#__codelineno-11-17">17</a></span>
+<span class="normal"><a href="#__codelineno-11-18">18</a></span>
+<span class="normal"><a href="#__codelineno-11-19">19</a></span>
+<span class="normal"><a href="#__codelineno-11-20">20</a></span>
+<span class="normal"><a href="#__codelineno-11-21">21</a></span>
+<span class="normal"><a href="#__codelineno-11-22">22</a></span>
+<span class="normal"><a href="#__codelineno-11-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>&gt; curl -I http://localhost:8013/
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>HTTP/1.1 302 Found
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>Server: Apache/2.4.58
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>X-Powered-By: PHP/8.5.11
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>Location: main.php?action=init-session&amp;type=html
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>Content-Type: text/html; charset=UTF-8
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a>&gt; curl "http://localhost:8013/main.php?action=init-session&amp;type=json"
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a>{"action":"init-session","status":700,"response":"session started with type [json]"}
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a>
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a>&gt; curl -I http://localhost:8013/Resources/logo.jpg
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a>HTTP/1.1 200 OK
+<a id="__codelineno-11-13" name="__codelineno-11-13"></a>Server: Apache/2.4.58
+<a id="__codelineno-11-14" name="__codelineno-11-14"></a>Last-Modified: Thu, 01 Oct 2026 16:39:23 GMT
+<a id="__codelineno-11-15" name="__codelineno-11-15"></a>ETag: "1410-65cca0eef010c"
+<a id="__codelineno-11-16" name="__codelineno-11-16"></a>Accept-Ranges: bytes
+<a id="__codelineno-11-17" name="__codelineno-11-17"></a>Content-Length: 5136
+<a id="__codelineno-11-18" name="__codelineno-11-18"></a>Content-Type: image/jpeg
+<a id="__codelineno-11-19" name="__codelineno-11-19"></a>
+<a id="__codelineno-11-20" name="__codelineno-11-20"></a>&gt; curl -I http://localhost:8013/Config/config.json
+<a id="__codelineno-11-21" name="__codelineno-11-21"></a>HTTP/1.1 404 Not Found
+<a id="__codelineno-11-22" name="__codelineno-11-22"></a>Server: Apache/2.4.58
+<a id="__codelineno-11-23" name="__codelineno-11-23"></a>Content-Type: text/html; charset=iso-8859-1
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>regels 1–6: de URL van de site wordt bediend door het script <em>[public/index.php]</em>;</li>
+<li>regels 8–9: de hoofdcontroller antwoordt normaal;</li>
+<li>regels 11–18: het logo wordt geserveerd;</li>
+<li>regels 20–23: het configuratiebestand wordt niet meer geweigerd; het bestaat gewoon niet voor de webserver: het antwoord is <em>[404 Not Found]</em>. Het bestand <em>[.htaccess]</em> in de map <em>[version-13]</em> wordt niet gelezen, omdat het buiten de documentroot staat.</li>
+</ul>
+<p>In beide gevallen, of het nu <em>[Laragon]</em> met het bestand <em>[.htaccess]</em> is of een virtuele host met als root de map <em>[public]</em>, is de code van de applicatie dezelfde. Dat is het voordeel van de nieuwe mapstructuur: de openbare inhoud is verzameld in één map en al het andere is standaard beschermd.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

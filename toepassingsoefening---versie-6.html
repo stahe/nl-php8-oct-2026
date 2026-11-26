@@ -1,0 +1,1961 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot PHP8 aan de hand van voorbeelden">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-php8-oct-2026/toepassingsoefening---versie-6.html">
+      
+      
+        <link rel="prev" href="praktische-oefening---versie-5.html">
+      
+      
+        <link rel="next" href="praktijkopdracht---versie-7.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>14. Toepassingsoefening – versie 6 - Inleiding tot PHP8 aan de hand van voorbeelden</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot PHP8 aan de hand van voorbeelden";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-toepassingsoefening-versie-6" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot PHP8 aan de hand van voorbeelden" class="md-header__button md-logo" aria-label="Inleiding tot PHP8 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot PHP8 aan de hand van voorbeelden
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. Toepassingsoefening – versie 6
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-php8-oct-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot PHP8 aan de hand van voorbeelden" class="md-nav__button md-logo" aria-label="Inleiding tot PHP8 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot PHP8 aan de hand van voorbeelden
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-php8-oct-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-ontwikkelomgeving-inrichten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Een ontwikkelomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-basis-van-php.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. De basis van PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---versies-1-en-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Toepassingsopdracht – versies 1 en 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-klassen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. De klassen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="excepties-en-fouten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Excepties en fouten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-oefening---versie-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Praktische oefening – versie 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="traits.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingen-in-lagen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Toepassingen in lagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopgave---versie-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Toepassingsopgave – versie 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="het-dbms-mysql-gebruiken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Het DBMS MySQL gebruiken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-oefening---versie-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Praktische oefening – versie 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Toepassingsoefening – versie 6
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="toepassingsoefening---versie-6.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Toepassingsoefening – versie 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#141-installatie-van-het-dbms-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1. Installatie van het DBMS PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-de-pdo-extensie-voor-het-dbms-postgresql-inschakelen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2. De PDO-extensie voor het DBMS PostgreSQL inschakelen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-de-database-dbtaxes-2019-aanmaken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3. De database [dbtaxes-2019] aanmaken
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-de-database-dbtaxes-2019-vullen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4. De database [dbtaxes-2019] vullen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145-belastingberekening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5. Belastingberekening
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146-phpunit-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6. [PHPUnit]-tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.6. [PHPUnit]-tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1461-test-van-de-laag-dao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6.1. Test van de laag [dao]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1462-de-laag-business-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6.2. De laag [business] testen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1463-de-tests-uitvoeren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6.3. De tests uitvoeren
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkopdracht---versie-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Praktijkopdracht – versie 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="netwerkfuncties.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Netwerkfuncties
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webservices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Webservices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkopdracht---versie-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Praktijkopdracht – versie 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkoefening---versie-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Praktijkoefening – Versie 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsoefening---versie-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Toepassingsoefening – versie 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="xml-documenten-verwerken.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. XML-documenten verwerken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-oefening---versie-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Praktische oefening – versie 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkopdracht---versie-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Praktijkopdracht – versie 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktijkopdracht---versie-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Praktijkopdracht – versie 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14-toepassingsoefening-versie-6">14. <span style="color: #2e74b5">Toepassingsoefening – versie 6</span></h1>
+<p>We hebben zojuist de volgende gelaagde structuur geïmplementeerd:</p>
+<p><img src="images/10000000000006AB0000019213DCB83F.png" width="605" height="142" style="width:16cm;height:3.768cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006AB0000019213DCB83F.png" /></p>
+<p>Het DBMS dat in de voorbeelden werd gebruikt, was MySQL. In het vorige hoofdstuk hebben we vastgesteld dat niets in de klassen die de laag <em>[dao]</em> implementeren erop wees dat een specifiek DBMS werd gebruikt. Dat gaan we nu controleren door een ander DBMS te gebruiken, namelijk PostgreSQL. De gelaagde architectuur wordt als volgt:</p>
+<p><img src="images/10000000000006CE0000018D52E71EDC.png" width="605" height="138" style="width:16cm;height:3.646cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006CE0000018D52E71EDC.png" /></p>
+<p>Versie 6 bevat geen nieuwe klassen: ze gebruikt de klassen van versie 5. Ze bevat alleen gegevensbestanden en nieuwe hoofdscripts:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>version-06
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>├── Data
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>│   ├── database.json
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>│   ├── errors.json
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>│   ├── postgres-dbtaxes-2019.sql
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>│   ├── results.json
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a>│   ├── taxadmindata.json
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a>│   └── taxpayersdata.json
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a>├── Main
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>│   ├── MainCalculateTaxWithTaxAdminDataInPostgresDatabase.php
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a>│   └── MainTransferAdminDataFromJsonFile2PostgresDatabase.php
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>└── Tests
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a>    ├── data
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>    │   ├── database-incomplete.json
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a>    │   └── database-nonexistent-user.json
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a>    ├── BusinessTest.php
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a>    └── DaoTest.php
+</code></pre></div></td></tr></table></div>
+<h2 id="141-installatie-van-het-dbms-postgresql">14.1. <span style="color: #2e74b5">Installatie van het DBMS PostgreSQL</span></h2>
+<p>De PHP 7-cursus downloadde het installatieprogramma van PostgreSQL voor Windows van de website<a href="https://www.postgresql.org/download/"><u><span style="color: #0563c1"> https://www.postgresql.org/download/</span></u></a>, voerde het uit en wijzigde vervolgens de Windows-service van PostgreSQL, die bij het opstarten van het systeem automatisch werd gestart, in een service met handmatige start. Met <em>[Laragon]</em> is het eenvoudiger. PostgreSQL is niet standaard geïnstalleerd, maar <em>[Laragon]</em> kan het zelf toevoegen:</p>
+<ul>
+<li>klik met de rechtermuisknop in het venster van <em>[Laragon]</em> (of op het pictogram in de taakbalk) om het menu te openen;</li>
+<li>kies <em>[Tools &gt; Quick add]</em>. De lijst toont software die <em>[Laragon]</em> kan downloaden en installeren, waaronder een of meer versies van PostgreSQL, zoals <em>[postgresql-17]</em>;</li>
+<li>een klik op de gewenste versie start het downloaden en installeren. PostgreSQL wordt geïnstalleerd in de map <em>[&lt;laragon&gt;/bin/postgresql]</em> en de bijbehorende gegevens in de map <em>[&lt;laragon&gt;/data/postgresql-NN]</em>;</li>
+<li>De knop <em>[Start All]</em> start nu PostgreSQL samen met Apache en MySQL. Het venster van <em>[Laragon]</em> geeft aan dat het luistert op poort 5432, de standaardpoort.</li>
+</ul>
+<p>Als de gewenste versie van PostgreSQL niet in de lijst staat, kunt u deze aan de lijst toevoegen: het menu <em>[Tools &gt; Quick add &gt; Configuration]</em> opent het bestand <em>[&lt;laragon&gt;/usr/packages.conf]</em>, dat elk programma koppelt aan het adres van het bijbehorende archief. Voeg een regel toe (of wijzig er een) in de vorm <strong><em>[postgresql-17=&lt;address of the zip archive&gt;]</em></strong>, waarbij het archief het archief met „binaries” van PostgreSQL voor Windows is dat door het bedrijf EDB wordt aangeboden (de link „zip archive” op de pagina<a href="https://www.enterprisedb.com/download-postgresql-binaries"><u><span style="color: #0563c1"> https://www.enterprisedb.com/download-postgresql-binaries</span></u></a>). U kunt dit archief ook zonder dit menu zelf uitpakken in een submap van <em>[&lt;laragon&gt;/bin/postgresql]</em>: <em>[Laragon]</em> vindt het bij de volgende start, en de te gebruiken versie kunt u kiezen in het menu <em>[PostgreSQL &gt; Version]</em>.</p>
+<p>PostgreSQL wordt alleen in dit hoofdstuk en het volgende gebruikt. Het werkt alleen als <em>[Laragon]</em> draait, en u kunt het stoppen via het menu <em>[PostgreSQL]</em> in <em>[Laragon]</em>.</p>
+<p>Net als MySQL heeft PostgreSQL een beheerder, de superuser <em>[postgres]</em>. In de installatie die door <em>[Laragon]</em> wordt uitgevoerd, heeft deze normaal gesproken geen wachtwoord. Als er wel een wachtwoord aan is toegewezen, vragen de hulpprogramma&#x27;s erom.</p>
+<p>De terminal van <em>[Laragon]</em> geeft toegang tot de opdrachtregelclient van PostgreSQL, <em>[psql]</em>, die gelijkwaardig is aan de client <em>[mysql]</em>. Het menu <em>[PostgreSQL]</em> van <em>[Laragon]</em> biedt ook de grafische tool <em>[pgAdmin]</em> aan als die is geïnstalleerd. De documentatie van PostgreSQL is beschikbaar op<a href="https://www.postgresql.org/docs/"><u><span style="color: #0563c1"> https://www.postgresql.org/docs/</span></u></a>.</p>
+<h2 id="142-de-pdo-extensie-voor-het-dbms-postgresql-inschakelen">14.2. <span style="color: #2e74b5">De PDO-extensie voor het DBMS PostgreSQL inschakelen</span></h2>
+<p>Het PDO-stuurprogramma voor PostgreSQL is de PHP-extensie <em>[pdo_pgsql]</em>. U activeert het op dezelfde manier als het stuurprogramma voor MySQL:</p>
+<ul>
+<li>ofwel in het menu van <em>[Laragon]</em>: PHP / Extensions / pdo_pgsql;</li>
+<li>ofwel door te controleren dat de volgende regel niet is uitgecommentarieerd (geen puntkomma aan het begin van de regel) in het bestand <em>[php.ini]</em> (menu PHP / php.ini van <em>[Laragon]</em>):</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="na">extension</span><span class="o">=</span><span class="s">pdo_pgsql</span>
+</code></pre></div></td></tr></table></div>
+<p>Start na het opslaan van de wijziging de services van <em>[Laragon]</em> opnieuw (knop [Reload]). Controleer daarna of het stuurprogramma aanwezig is met het script <em>[pdo-drivers.php]</em> uit de paragraaf over MySQL, uitgevoerd in de map <em>[scripts-console/mysql]</em>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>&gt; php pdo-drivers.php
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Available PDO drivers: mysql, pgsql, sqlite
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>extension [pdo_mysql]: loaded
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>extension [pdo_pgsql]: loaded
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>extension [pdo_sqlite]: loaded
+</code></pre></div></td></tr></table></div>
+<p>Het stuurprogramma <em>[pgsql]</em> is een van de beschikbare stuurprogramma&#x27;s.</p>
+<h2 id="143-de-database-dbtaxes-2019-aanmaken">14.3. <span style="color: #4f81bd"><span style="color: #2e74b5">De database </span><em>[dbtaxes-2019]</em> aanmaken</span></h2>
+<p>Met PostgreSQL maken we het volgende aan:</p>
+<ul>
+<li>een gebruiker met de naam <em>[admtaxes] en het wachtwoord [pwdtaxes]</em>;</li>
+<li>een database met de naam <em>[dbtaxes-2019],</em> waarvan deze gebruiker de eigenaar is;</li>
+<li>in deze database de tabellen [tbbrackets] en [tbconstants].</li>
+</ul>
+<p>De PHP 7-cursus voerde deze taak uit met het beheerprogramma <em>[pgAdmin]</em>, een webapplicatie die naast het DBMS moet worden geïnstalleerd. Net als bij MySQL schrijven we in plaats daarvan een SQL-script: [Data/postgres-dbtaxes-2019.sql]:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span>
+<span class="normal"><a href="#__codelineno-3-21">21</a></span>
+<span class="normal"><a href="#__codelineno-3-22">22</a></span>
+<span class="normal"><a href="#__codelineno-3-23">23</a></span>
+<span class="normal"><a href="#__codelineno-3-24">24</a></span>
+<span class="normal"><a href="#__codelineno-3-25">25</a></span>
+<span class="normal"><a href="#__codelineno-3-26">26</a></span>
+<span class="normal"><a href="#__codelineno-3-27">27</a></span>
+<span class="normal"><a href="#__codelineno-3-28">28</a></span>
+<span class="normal"><a href="#__codelineno-3-29">29</a></span>
+<span class="normal"><a href="#__codelineno-3-30">30</a></span>
+<span class="normal"><a href="#__codelineno-3-31">31</a></span>
+<span class="normal"><a href="#__codelineno-3-32">32</a></span>
+<span class="normal"><a href="#__codelineno-3-33">33</a></span>
+<span class="normal"><a href="#__codelineno-3-34">34</a></span>
+<span class="normal"><a href="#__codelineno-3-35">35</a></span>
+<span class="normal"><a href="#__codelineno-3-36">36</a></span>
+<span class="normal"><a href="#__codelineno-3-37">37</a></span>
+<span class="normal"><a href="#__codelineno-3-38">38</a></span>
+<span class="normal"><a href="#__codelineno-3-39">39</a></span>
+<span class="normal"><a href="#__codelineno-3-40">40</a></span>
+<span class="normal"><a href="#__codelineno-3-41">41</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1">-- database [dbtaxes-2019] van de belastingapplicatie - PostgreSQL-DBMS</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="c1">-- uit te voeren door de beheerder [postgres] van het DBMS:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="c1">--   psql -U postgres -f postgres-dbtaxes-2019.sql</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="c1">-- de database, de tabellen en de eigenaar ervan worden opnieuw aangemaakt als ze al bestaan</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="c1">-- de database en de eigenaar ervan [admtaxes] met wachtwoord [pwdtaxes]</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="k">DROP</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="ss">"dbtaxes-2019"</span><span class="p">;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="k">DROP</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">admtaxes</span><span class="p">;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">admtaxes</span><span class="w"> </span><span class="n">LOGIN</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'pwdtaxes'</span><span class="p">;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="ss">"dbtaxes-2019"</span><span class="w"> </span><span class="k">OWNER</span><span class="w"> </span><span class="n">admtaxes</span><span class="w"> </span><span class="k">ENCODING</span><span class="w"> </span><span class="s1">'UTF8'</span><span class="w"> </span><span class="k">TEMPLATE</span><span class="w"> </span><span class="n">template0</span><span class="p">;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="c1">-- verbinding met de nieuwe database (opdracht van de psql-client)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="err">\</span><span class="k">connect</span><span class="w"> </span><span class="n">dbtaxes</span><span class="o">-</span><span class="mi">2019</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="c1">-- de tabellen worden aangemaakt door [admtaxes]: hij wordt hun eigenaar</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="k">SET</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">admtaxes</span><span class="p">;</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="c1">-- de tabel met de belastingschijven</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tbbrackets</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="p">,</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a><span class="w">    </span><span class="n">limits</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a><span class="w">    </span><span class="n">coeffr</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a><span class="w">    </span><span class="n">coeffn</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25"></a><span class="p">);</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26"></a>
+<a id="__codelineno-3-27" name="__codelineno-3-27"></a><span class="c1">-- de tabel met de constanten voor de belastingberekening</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tbconstants</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="p">,</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30"></a><span class="w">    </span><span class="n">half_share_qf_ceiling</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31"></a><span class="w">    </span><span class="n">single_income_ceiling_for_reduction</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32"></a><span class="w">    </span><span class="n">couple_income_ceiling_for_reduction</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33"></a><span class="w">    </span><span class="n">half_share_reduction_value</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34"></a><span class="w">    </span><span class="n">single_discount_ceiling</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35"></a><span class="w">    </span><span class="n">couple_discount_ceiling</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36"></a><span class="w">    </span><span class="n">single_tax_ceiling_for_discount</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37"></a><span class="w">    </span><span class="n">couple_tax_ceiling_for_discount</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38"></a><span class="w">    </span><span class="n">ten_percent_allowance_max</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39"></a><span class="w">    </span><span class="n">ten_percent_allowance_min</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40"></a><span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41"></a><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen</p>
+<ul>
+<li>regels 7–8: we verwijderen de database en de gebruiker als ze bestaan, zodat het script opnieuw kan worden uitgevoerd. Bij PostgreSQL wordt een naam die een koppelteken bevat tussen aanhalingstekens geplaatst, en niet tussen backticks zoals bij MySQL: dit is het eerste verschil tussen de scripts voor de twee DBMS&#x27;en;</li>
+<li>regel 9: PostgreSQL noemt zijn gebruikers „rollen”. Het attribuut <em>[LOGIN]</em> geeft de rol <em>[admtaxes]</em> toestemming om verbinding te maken met het DBMS;</li>
+<li>regel 10: aanmaak van de database <em>[dbtaxes-2019]</em>. De eigenaar is <em>[admtaxes]</em>, die daarmee volledige rechten op de database heeft. De tekenset is UTF-8. De database wordt gebouwd op basis van de sjabloondatabase <em>[template0]</em>, die elke tekenset ondersteunt;</li>
+<li>regel 13: deze regel is geen SQL-opdracht maar een opdracht van de client [psql] (ze begint met een backslash). Ze verbindt de client met de database <em>[dbtaxes-2019]</em> die zojuist is aangemaakt. Bij PostgreSQL bestaat er geen equivalent van de opdracht <em>[USE]</em> van MySQL: een verbinding werkt op één enkele database;</li>
+<li>regel 16: de volgende opdrachten worden uitgevoerd onder de identiteit van <em>[admtaxes]</em>, die dus de eigenaar wordt van de aangemaakte tabellen;</li>
+<li>regels 19–25: de tabel <em>[tbbrackets]</em>. De primaire sleutel <em>[id]</em> is van het type <em>[INTEGER GENERATED ALWAYS AS IDENTITY]</em>: het DBMS genereert de waarden bij het invoegen, zoals het attribuut <em>[AUTO_INCREMENT]</em> dat bij MySQL deed. Deze syntaxis voldoet aan de SQL-standaard; <em>[AUTO_INCREMENT]</em> is specifiek voor MySQL. Het type <em>[NUMERIC]</em> is gelijkwaardig aan het type <em>[DECIMAL]</em> van MySQL;</li>
+<li>regels 28–41: de tabel <em>[tbconstants]</em>. Kolomnamen worden in kleine letters geschreven, met underscores tussen de woorden (half_share_qf_ceiling).</li>
+</ul>
+<p>Waarom deze kolomnamen? Een kenmerk van PostgreSQL is dat kolomnamen hoofdlettergevoelig kunnen zijn (hoofdletters/kleine letters), wat bij andere DBMS&#x27;en meestal niet het geval is. Met MySQL werkt bijvoorbeeld de query <strong><em>[select limits, coeffR, coeffN from tbbrackets]</em></strong> ook al heten de kolommen van de tabel [tbbrackets] in werkelijkheid [LIMITS, COEFFR, COEFFN]. Met PostgreSQL werkt dit niet, omdat PostgreSQL namen die niet tussen aanhalingstekens staan omzet naar kleine letters: het voert in feite de opdracht <strong><em>[select limits, coeffr, coeffn from tbbrackets]</em></strong> uit. Om dat te voorkomen, moet u <strong><em>[select &quot;LIMITS&quot;, &quot;COEFFR&quot;, &quot;COEFFN&quot; from tbbrackets]</em></strong> gebruiken, dus de kolomnamen tussen aanhalingstekens plaatsen. Om deze redenen geven we de kolommen namen in kleine letters en kunnen we de camelCase-namen (halfShareQfCeiling) van de MySQL-database niet hergebruiken. Namen van databaseobjecten kunnen een bron van incompatibiliteit tussen DBMS&#x27;en zijn, omdat sommige namen in het ene DBMS gereserveerde woorden zijn en in het andere niet.</p>
+<p>Dit script moet worden uitgevoerd door de superuser <em>[postgres]</em>. Typ in de terminal van <em>[Laragon]</em>, geopend in de map <em>[version-06/Data]</em>, de volgende opdracht (de optie <strong><em>[-U]</em></strong> geeft de gebruikersnaam op en de optie <strong><em>[-f]</em></strong> het uit te voeren bestand):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>&gt; psql -U postgres -f postgres-dbtaxes-2019.sql
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>psql:postgres-dbtaxes-2019.sql:7: NOTICE:  database "dbtaxes-2019" does not exist, skipping
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>DROP DATABASE
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>psql:postgres-dbtaxes-2019.sql:8: NOTICE:  role "admtaxes" does not exist, skipping
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>DROP ROLE
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>CREATE ROLE
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>CREATE DATABASE
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>You are now connected to database "dbtaxes-2019" as user "postgres".
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>SET
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>CREATE TABLE
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>CREATE TABLE
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regels 2 en 4: waarschuwingen (NOTICE) van de opdrachten <em>[DROP ... IF EXISTS]</em> tijdens de eerste uitvoering: de database en de rol bestonden nog niet;</li>
+<li>De overige regels zijn de logboekregels van de uitgevoerde opdrachten.</li>
+</ul>
+<p>We controleren het resultaat door in te loggen op de database als <em>[admtaxes]</em>. De optie <strong><em>[-h localhost]</em></strong> vereist een netwerkverbinding met de lokale machine, net als PHP. <em>[psql]</em> vraagt vervolgens om het wachtwoord van <em>[admtaxes]</em>, tenzij de server lokale verbindingen vertrouwt (zie de paragraaf over testen, hieronder). De optie <strong><em>[-c]</em></strong> geeft een uit te voeren opdracht mee; de opdracht [\dt] van [psql] toont de tabellen van de database:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span>
+<span class="normal"><a href="#__codelineno-5-5">5</a></span>
+<span class="normal"><a href="#__codelineno-5-6">6</a></span>
+<span class="normal"><a href="#__codelineno-5-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>&gt; psql -U admtaxes -h localhost -d dbtaxes-2019 -c "\dt"
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>            List of relations
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a> Schema |    Name     | Type  |  Owner
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>--------+-------------+-------+----------
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a> public | tbbrackets  | table | admtaxes
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a> public | tbconstants | table | admtaxes
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>(2 rows)
+</code></pre></div></td></tr></table></div>
+<p>en de opdracht <strong><em>[\d tbbrackets]</em></strong> toont de structuur van de tabel [tbbrackets]:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>&gt; psql -U admtaxes -h localhost -d dbtaxes-2019 -c "\d tbbrackets"
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>                          Table "public.tbbrackets"
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a> Column |     Type      | Collation | Nullable |           Default
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>--------+---------------+-----------+----------+------------------------------
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a> id     | integer       |           | not null | generated always as identity
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a> limits | numeric(10,2) |           | not null |
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a> coeffr | numeric(6,2)  |           | not null |
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a> coeffn | numeric(10,2) |           | not null |
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>Indexes:
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>    "tbbrackets_pkey" PRIMARY KEY, btree (id)
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 5: de primaire sleutel <em>[id]</em>, gegenereerd door het DBMS (altijd gegenereerd als identiteit);</li>
+<li>Regels 9–10: de index van de primaire sleutel.</li>
+</ul>
+<p>PostgreSQL kan ook grafisch worden beheerd. Het hulpprogramma <em>[HeidiSQL]</em> dat met <em>[Laragon]</em> wordt meegeleverd, kan verbinding maken met een PostgreSQL-server (netwerktype “PostgreSQL (TCP/IP”), poort 5432). Het hulpprogramma <em>[pgAdmin]</em> uit de PHP 7-cursus kan ook worden gebruikt ([https://www.pgadmin.org/]).</p>
+<h2 id="144-de-database-dbtaxes-2019-vullen">14.4. <span style="color: #4f81bd"><span style="color: #2e74b5">De database </span><em>[dbtaxes-2019]</em><span style="color: #2e74b5"> vullen</span></span></h2>
+<p>Dit werk hebben we al gedaan met het DBMS MySQL in versie 5. We hoeven alleen het bestand <em>[database.json]</em> aan te passen, dat de database beschrijft. Het bestand <em>[version-06/Data/database.json]</em> ziet er als volgt uit:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span>
+<span class="normal"><a href="#__codelineno-7-20">20</a></span>
+<span class="normal"><a href="#__codelineno-7-21">21</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="w">    </span><span class="nt">"dsn"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pgsql:host=localhost;dbname=dbtaxes-2019"</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admtaxes"</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="w">    </span><span class="nt">"pwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pwdtaxes"</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="w">    </span><span class="nt">"tableBrackets"</span><span class="p">:</span><span class="w"> </span><span class="s2">"public.tbbrackets"</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="w">    </span><span class="nt">"colId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"id"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="w">    </span><span class="nt">"colLimits"</span><span class="p">:</span><span class="w"> </span><span class="s2">"limits"</span><span class="p">,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">    </span><span class="nt">"colCoeffR"</span><span class="p">:</span><span class="w"> </span><span class="s2">"coeffr"</span><span class="p">,</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="w">    </span><span class="nt">"colCoeffN"</span><span class="p">:</span><span class="w"> </span><span class="s2">"coeffn"</span><span class="p">,</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="w">    </span><span class="nt">"tableConstants"</span><span class="p">:</span><span class="w"> </span><span class="s2">"public.tbconstants"</span><span class="p">,</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="w">    </span><span class="nt">"colHalfShareQfCeiling"</span><span class="p">:</span><span class="w"> </span><span class="s2">"half_share_qf_ceiling"</span><span class="p">,</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a><span class="w">    </span><span class="nt">"colSingleIncomeCeilingForReduction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"single_income_ceiling_for_reduction"</span><span class="p">,</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><span class="w">    </span><span class="nt">"colCoupleIncomeCeilingForReduction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"couple_income_ceiling_for_reduction"</span><span class="p">,</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a><span class="w">    </span><span class="nt">"colHalfShareReductionValue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"half_share_reduction_value"</span><span class="p">,</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="w">    </span><span class="nt">"colSingleDiscountCeiling"</span><span class="p">:</span><span class="w"> </span><span class="s2">"single_discount_ceiling"</span><span class="p">,</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a><span class="w">    </span><span class="nt">"colCoupleDiscountCeiling"</span><span class="p">:</span><span class="w"> </span><span class="s2">"couple_discount_ceiling"</span><span class="p">,</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a><span class="w">    </span><span class="nt">"colSingleTaxCeilingForDiscount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"single_tax_ceiling_for_discount"</span><span class="p">,</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a><span class="w">    </span><span class="nt">"colCoupleTaxCeilingForDiscount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"couple_tax_ceiling_for_discount"</span><span class="p">,</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a><span class="w">    </span><span class="nt">"colTenPercentAllowanceMax"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ten_percent_allowance_max"</span><span class="p">,</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20"></a><span class="w">    </span><span class="nt">"colTenPercentAllowanceMin"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ten_percent_allowance_min"</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 2: de DSN is gewijzigd; het voorvoegsel <em>[pgsql]</em> geeft aan dat het om het DBMS PostgreSQL gaat. De poort is niet opgegeven: het is de standaardpoort van PostgreSQL, 5432;</li>
+<li>regels 5 en 10: de tabelnamen worden voorafgegaan door de naam van het schema waartoe ze behoren, <em>[public]</em>. Een PostgreSQL-database kan meerdere schema&#x27;s bevatten, die als naamruimten voor de tabellen dienen. Dit was niet strikt noodzakelijk, aangezien <em>[public]</em> het standaardschema is dat wordt gebruikt wanneer in de tabelnaam geen schema is opgegeven;</li>
+<li>regels 11–20: de kolomnamen in de tabel met constanten zijn gewijzigd.</li>
+</ul>
+<p>Het script <em>[Main/MainTransferAdminDataFromJsonFile2PostgresDatabase.php]</em> voor het vullen van de database <em>[dbtaxes-2019]</em> ziet er als volgt uit:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span>
+<span class="normal"><a href="#__codelineno-8-13">13</a></span>
+<span class="normal"><a href="#__codelineno-8-14">14</a></span>
+<span class="normal"><a href="#__codelineno-8-15">15</a></span>
+<span class="normal"><a href="#__codelineno-8-16">16</a></span>
+<span class="normal"><a href="#__codelineno-8-17">17</a></span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span>
+<span class="normal"><a href="#__codelineno-8-20">20</a></span>
+<span class="normal"><a href="#__codelineno-8-21">21</a></span>
+<span class="normal"><a href="#__codelineno-8-22">22</a></span>
+<span class="normal"><a href="#__codelineno-8-23">23</a></span>
+<span class="normal"><a href="#__codelineno-8-24">24</a></span>
+<span class="normal"><a href="#__codelineno-8-25">25</a></span>
+<span class="normal"><a href="#__codelineno-8-26">26</a></span>
+<span class="normal"><a href="#__codelineno-8-27">27</a></span>
+<span class="normal"><a href="#__codelineno-8-28">28</a></span>
+<span class="normal"><a href="#__codelineno-8-29">29</a></span>
+<span class="normal"><a href="#__codelineno-8-30">30</a></span>
+<span class="normal"><a href="#__codelineno-8-31">31</a></span>
+<span class="normal"><a href="#__codelineno-8-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="cp">&lt;?php</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="c1">// strikte naleving van de gedeclareerde typen van functieparameters en -resultaten</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="c1">// namespace</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="k">namespace</span> <span class="nx">Application</span><span class="p">;</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="c1">// insluiting van de interfaces en klassen van versie 5 die nodig zijn voor de overdracht</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxException.php"</span><span class="p">;</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxAdminData.php"</span><span class="p">;</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/Database.php"</span><span class="p">;</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Utilities/Utilities.php"</span><span class="p">;</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/InterfaceDao4TransferAdminData2Database.php"</span><span class="p">;</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/DaoTransferAdminDataFromJsonFile2Database.php"</span><span class="p">;</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="c1">// definitie van de constanten</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="k">const</span> <span class="no">DATABASE_CONFIG_FILENAME</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../Data/database.json"</span><span class="p">;</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="k">const</span> <span class="no">TAXADMINDATA_FILENAME</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../Data/taxadmindata.json"</span><span class="p">;</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a>
+<a id="__codelineno-8-21" name="__codelineno-8-21"></a><span class="k">try</span> <span class="p">{</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22"></a>    <span class="c1">// aanmaak van de laag [dao]</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23"></a>    <span class="nv">$dao</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">DaoTransferAdminDataFromJsonFile2Database</span><span class="p">(</span><span class="nx">DATABASE_CONFIG_FILENAME</span><span class="p">,</span> <span class="nx">TAXADMINDATA_FILENAME</span><span class="p">);</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24"></a>    <span class="c1">// overdracht van de gegevens naar de database</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25"></a>    <span class="nv">$dao</span><span class="o">-&gt;</span><span class="na">transferAdminData2Database</span><span class="p">();</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26"></a>    <span class="k">print</span> <span class="s2">"The data of the tax administration have been transferred into the database</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27"></a><span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">TaxException</span> <span class="nv">$ex</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28"></a>    <span class="c1">// we tonen de fout</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29"></a>    <span class="k">print</span> <span class="s2">"Error no. </span><span class="si">{</span><span class="nv">$ex</span><span class="o">-&gt;</span><span class="na">getCode</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nv">$ex</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30"></a><span class="p">}</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31"></a><span class="c1">// einde</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32"></a><span class="k">print</span> <span class="s2">"Done</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen</p>
+<p>Alleen de regels 10–15, die de voor het uitvoeren van de applicatie benodigde bestanden laden, zijn gewijzigd ten opzichte van het script van versie 5: de bestanden staan nu in de map <em>[version-05]</em>, naast de map <em>[version-06]</em>. De constanten op regel 18–19 verwijzen naar de bestanden in de map <em>[version-06/Data]</em>.</p>
+<p>Wanneer dit script wordt uitgevoerd, is het resultaat als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>&gt; php MainTransferAdminDataFromJsonFile2PostgresDatabase.php
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>The data of the tax administration have been transferred into the database
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>Done
+</code></pre></div></td></tr></table></div>
+<p>en de tabel <em>[tbbrackets]</em> heeft de volgende inhoud:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span>
+<span class="normal"><a href="#__codelineno-10-4">4</a></span>
+<span class="normal"><a href="#__codelineno-10-5">5</a></span>
+<span class="normal"><a href="#__codelineno-10-6">6</a></span>
+<span class="normal"><a href="#__codelineno-10-7">7</a></span>
+<span class="normal"><a href="#__codelineno-10-8">8</a></span>
+<span class="normal"><a href="#__codelineno-10-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>&gt; psql -U admtaxes -h localhost -d dbtaxes-2019 -c "select * from tbbrackets"
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a> id |  limits   | coeffr |  coeffn
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a>----+-----------+--------+----------
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>  1 |   9964.00 |   0.00 |     0.00
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a>  2 |  27519.00 |   0.14 |  1394.96
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a>  3 |  73779.00 |   0.30 |  5798.00
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a>  4 | 156244.00 |   0.41 | 13913.69
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a>  5 |      0.00 |   0.45 | 20163.45
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a>(5 rows)
+</code></pre></div></td></tr></table></div>
+<p>We herhalen hetzelfde proces voor de tabel met constanten <em>[tbconstants]</em>. De optie <strong><em>[-x]</em></strong> van <em>[psql]</em> toont elke rij verticaal:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span>
+<span class="normal"><a href="#__codelineno-11-12">12</a></span>
+<span class="normal"><a href="#__codelineno-11-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>&gt; psql -U admtaxes -h localhost -d dbtaxes-2019 -x -c "select * from tbconstants"
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>-[ RECORD 1 ]-----------------------+---------
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>id                                  | 1
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>half_share_qf_ceiling               | 1551.00
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>single_income_ceiling_for_reduction | 21037.00
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>couple_income_ceiling_for_reduction | 42074.00
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a>half_share_reduction_value          | 3797.00
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a>single_discount_ceiling             | 1196.00
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a>couple_discount_ceiling             | 1970.00
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a>single_tax_ceiling_for_discount     | 1595.00
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a>couple_tax_ceiling_for_discount     | 2627.00
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a>ten_percent_allowance_max           | 12502.00
+<a id="__codelineno-11-13" name="__codelineno-11-13"></a>ten_percent_allowance_min           | 437.00
+</code></pre></div></td></tr></table></div>
+<p>Deze keer heeft de methode <strong><em>[PDO::connect]</em></strong> een object van de klasse <em>[Pdo\Pgsql]</em> aangemaakt en is het PostgreSQL-stuurprogramma gebruikt, zonder dat ook maar één regel van de klasse <em>[DaoTransferAdminDataFromJsonFile2Database]</em> is gewijzigd. Merk op dat voor het uitvoeren van het script noch de Apache-server noch het DBMS MySQL nodig is: alleen het DBMS PostgreSQL hoeft te worden gestart.</p>
+<h2 id="145-belastingberekening">14.5. <span style="color: #2e74b5">Belastingberekening</span></h2>
+<p><img src="images/10000000000006CE0000018D52E71EDC.png" width="605" height="138" style="width:16cm;height:3.646cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006CE0000018D52E71EDC.png" /></p>
+<p>De lagen [dao] [3] en [business] [2] zijn al geschreven. Het hoofdscript voor het DBMS MySQL hebben we al geschreven in versie 5. We hoeven alleen het script <em>[MainCalculateTaxWithTaxAdminDataInMySQLDatabase.php]</em> over te nemen en aan te passen voor het DBMS PostgreSQL. Het heet nu <em>[MainCalculateTaxWithTaxAdminDataInPostgresDatabase.php]</em>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-12-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-12-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-12-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-12-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-12-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-12-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-12-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-12-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-12-10">10</a></span>
+<span class="normal"><a href="#__codelineno-12-11">11</a></span>
+<span class="normal"><a href="#__codelineno-12-12">12</a></span>
+<span class="normal"><a href="#__codelineno-12-13">13</a></span>
+<span class="normal"><a href="#__codelineno-12-14">14</a></span>
+<span class="normal"><a href="#__codelineno-12-15">15</a></span>
+<span class="normal"><a href="#__codelineno-12-16">16</a></span>
+<span class="normal"><a href="#__codelineno-12-17">17</a></span>
+<span class="normal"><a href="#__codelineno-12-18">18</a></span>
+<span class="normal"><a href="#__codelineno-12-19">19</a></span>
+<span class="normal"><a href="#__codelineno-12-20">20</a></span>
+<span class="normal"><a href="#__codelineno-12-21">21</a></span>
+<span class="normal"><a href="#__codelineno-12-22">22</a></span>
+<span class="normal"><a href="#__codelineno-12-23">23</a></span>
+<span class="normal"><a href="#__codelineno-12-24">24</a></span>
+<span class="normal"><a href="#__codelineno-12-25">25</a></span>
+<span class="normal"><a href="#__codelineno-12-26">26</a></span>
+<span class="normal"><a href="#__codelineno-12-27">27</a></span>
+<span class="normal"><a href="#__codelineno-12-28">28</a></span>
+<span class="normal"><a href="#__codelineno-12-29">29</a></span>
+<span class="normal"><a href="#__codelineno-12-30">30</a></span>
+<span class="normal"><a href="#__codelineno-12-31">31</a></span>
+<span class="normal"><a href="#__codelineno-12-32">32</a></span>
+<span class="normal"><a href="#__codelineno-12-33">33</a></span>
+<span class="normal"><a href="#__codelineno-12-34">34</a></span>
+<span class="normal"><a href="#__codelineno-12-35">35</a></span>
+<span class="normal"><a href="#__codelineno-12-36">36</a></span>
+<span class="normal"><a href="#__codelineno-12-37">37</a></span>
+<span class="normal"><a href="#__codelineno-12-38">38</a></span>
+<span class="normal"><a href="#__codelineno-12-39">39</a></span>
+<span class="normal"><a href="#__codelineno-12-40">40</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="cp">&lt;?php</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="c1">// strikte naleving van de gedeclareerde typen van functieparameters en -resultaten</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="c1">// namespace</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="k">namespace</span> <span class="nx">Application</span><span class="p">;</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8"></a>
+<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="c1">// insluiting van de interfaces en klassen van versie 5</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxException.php"</span><span class="p">;</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxAdminData.php"</span><span class="p">;</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxPayerData.php"</span><span class="p">;</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/Database.php"</span><span class="p">;</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Utilities/Utilities.php"</span><span class="p">;</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/InterfaceDao.php"</span><span class="p">;</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/TraitDao.php"</span><span class="p">;</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/DaoTaxWithTaxAdminDataInDatabase.php"</span><span class="p">;</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Business/InterfaceBusiness.php"</span><span class="p">;</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Business/Business.php"</span><span class="p">;</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20"></a>
+<a id="__codelineno-12-21" name="__codelineno-12-21"></a><span class="c1">// definitie van de constanten</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22"></a><span class="k">const</span> <span class="no">DATABASE_CONFIG_FILENAME</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../Data/database.json"</span><span class="p">;</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23"></a><span class="k">const</span> <span class="no">TAXPAYERSDATA_FILENAME</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../Data/taxpayersdata.json"</span><span class="p">;</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24"></a><span class="k">const</span> <span class="no">RESULTS_FILENAME</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../Data/results.json"</span><span class="p">;</span>
+<a id="__codelineno-12-25" name="__codelineno-12-25"></a><span class="k">const</span> <span class="no">ERRORS_FILENAME</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../Data/errors.json"</span><span class="p">;</span>
+<a id="__codelineno-12-26" name="__codelineno-12-26"></a>
+<a id="__codelineno-12-27" name="__codelineno-12-27"></a><span class="k">try</span> <span class="p">{</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28"></a>    <span class="c1">// aanmaak van de laag [dao]</span>
+<a id="__codelineno-12-29" name="__codelineno-12-29"></a>    <span class="nv">$dao</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">DaoTaxWithTaxAdminDataInDatabase</span><span class="p">(</span><span class="nx">DATABASE_CONFIG_FILENAME</span><span class="p">);</span>
+<a id="__codelineno-12-30" name="__codelineno-12-30"></a>    <span class="c1">// aanmaak van de laag [business]</span>
+<a id="__codelineno-12-31" name="__codelineno-12-31"></a>    <span class="nv">$business</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Business</span><span class="p">(</span><span class="nv">$dao</span><span class="p">);</span>
+<a id="__codelineno-12-32" name="__codelineno-12-32"></a>    <span class="c1">// belastingberekening in batchmodus</span>
+<a id="__codelineno-12-33" name="__codelineno-12-33"></a>    <span class="nv">$business</span><span class="o">-&gt;</span><span class="na">executeBatchTaxes</span><span class="p">(</span><span class="nx">TAXPAYERSDATA_FILENAME</span><span class="p">,</span> <span class="nx">RESULTS_FILENAME</span><span class="p">,</span> <span class="nx">ERRORS_FILENAME</span><span class="p">);</span>
+<a id="__codelineno-12-34" name="__codelineno-12-34"></a>    <span class="k">print</span> <span class="s2">"The results have been saved in the file [results.json]</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+<a id="__codelineno-12-35" name="__codelineno-12-35"></a><span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">TaxException</span> <span class="nv">$ex</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-12-36" name="__codelineno-12-36"></a>    <span class="c1">// we tonen de fout</span>
+<a id="__codelineno-12-37" name="__codelineno-12-37"></a>    <span class="k">print</span> <span class="s2">"Error no. </span><span class="si">{</span><span class="nv">$ex</span><span class="o">-&gt;</span><span class="na">getCode</span><span class="p">()</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nv">$ex</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+<a id="__codelineno-12-38" name="__codelineno-12-38"></a><span class="p">}</span>
+<a id="__codelineno-12-39" name="__codelineno-12-39"></a><span class="c1">// einde</span>
+<a id="__codelineno-12-40" name="__codelineno-12-40"></a><span class="k">print</span> <span class="s2">"Done</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen</p>
+<p>Ook hier zijn alleen de regels 10–19, die de bestanden van versie 5 laden, gewijzigd. De gebruikte JSON-bestanden zijn die uit de map <em>[version-06/Data]</em>, met name het bestand <em>[database.json]</em>, dat de PostgreSQL-database beschrijft.</p>
+<p>Uitvoerresultaten</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span>
+<span class="normal"><a href="#__codelineno-13-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a>&gt; php MainCalculateTaxWithTaxAdminDataInPostgresDatabase.php
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a>The results have been saved in the file [results.json]
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a>Done
+</code></pre></div></td></tr></table></div>
+<p>De bestanden <em>[errors.json]</em> en <em>[results.json]</em> die in de map <em>[version-06/Data]</em> worden gegenereerd, zijn identiek aan die welke in versie 5 met de MySQL-database zijn verkregen.</p>
+<h2 id="146-phpunit-tests">14.6. <span style="color: #4f81bd"><em>[PHPUnit]</em><span style="color: #2e74b5">-tests</span></span></h2>
+<p>Net als bij de vorige versies valideren we deze versie met <em>[PHPUnit]</em>-tests. De testklassen <em>[DaoTest]</em> en <em>[BusinessTest]</em> uit de map <em>[version-06/Tests]</em> zijn dezelfde als die van versie 5. De enige wijziging is de testomgeving: de applicatiebestanden worden geladen uit de map <em>[version-05]</em> en de gegevens komen uit de map <em>[version-06/Data]</em>.</p>
+<h3 id="1461-test-van-de-laag-dao">14.6.1. <span style="color: #4f81bd"><span style="color: #1f4d78">Test van de laag </span><em>[dao]</em></span></h3>
+<p>Het begin van de test <em>[Tests/DaoTest.php]</em> ziet er als volgt uit:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span>
+<span class="normal"><a href="#__codelineno-14-11">11</a></span>
+<span class="normal"><a href="#__codelineno-14-12">12</a></span>
+<span class="normal"><a href="#__codelineno-14-13">13</a></span>
+<span class="normal"><a href="#__codelineno-14-14">14</a></span>
+<span class="normal"><a href="#__codelineno-14-15">15</a></span>
+<span class="normal"><a href="#__codelineno-14-16">16</a></span>
+<span class="normal"><a href="#__codelineno-14-17">17</a></span>
+<span class="normal"><a href="#__codelineno-14-18">18</a></span>
+<span class="normal"><a href="#__codelineno-14-19">19</a></span>
+<span class="normal"><a href="#__codelineno-14-20">20</a></span>
+<span class="normal"><a href="#__codelineno-14-21">21</a></span>
+<span class="normal"><a href="#__codelineno-14-22">22</a></span>
+<span class="normal"><a href="#__codelineno-14-23">23</a></span>
+<span class="normal"><a href="#__codelineno-14-24">24</a></span>
+<span class="normal"><a href="#__codelineno-14-25">25</a></span>
+<span class="normal"><a href="#__codelineno-14-26">26</a></span>
+<span class="normal"><a href="#__codelineno-14-27">27</a></span>
+<span class="normal"><a href="#__codelineno-14-28">28</a></span>
+<span class="normal"><a href="#__codelineno-14-29">29</a></span>
+<span class="normal"><a href="#__codelineno-14-30">30</a></span>
+<span class="normal"><a href="#__codelineno-14-31">31</a></span>
+<span class="normal"><a href="#__codelineno-14-32">32</a></span>
+<span class="normal"><a href="#__codelineno-14-33">33</a></span>
+<span class="normal"><a href="#__codelineno-14-34">34</a></span>
+<span class="normal"><a href="#__codelineno-14-35">35</a></span>
+<span class="normal"><a href="#__codelineno-14-36">36</a></span>
+<span class="normal"><a href="#__codelineno-14-37">37</a></span>
+<span class="normal"><a href="#__codelineno-14-38">38</a></span>
+<span class="normal"><a href="#__codelineno-14-39">39</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="cp">&lt;?php</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="c1">// strikte naleving van de gedeclareerde typen van functieparameters en -resultaten</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a>
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="c1">// namespace van de tests</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7"></a><span class="k">namespace</span> <span class="nx">Application\Tests</span><span class="p">;</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8"></a>
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="c1">// de geteste klassen</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10"></a><span class="k">use</span> <span class="nx">Application\DaoTaxWithTaxAdminDataInDatabase</span><span class="p">;</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11"></a><span class="k">use</span> <span class="nx">Application\DaoTransferAdminDataFromJsonFile2Database</span><span class="p">;</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12"></a><span class="k">use</span> <span class="nx">Application\TaxException</span><span class="p">;</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13"></a><span class="k">use</span> <span class="nx">Application\InterfaceDao</span><span class="p">;</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14"></a><span class="k">use</span> <span class="nx">Application\TaxAdminData</span><span class="p">;</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15"></a><span class="k">use</span> <span class="nx">Application\TaxPayerData</span><span class="p">;</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16"></a><span class="c1">// de PHPUnit-klassen</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17"></a><span class="k">use</span> <span class="nx">PHPUnit\Framework\Attributes\DataProvider</span><span class="p">;</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18"></a><span class="k">use</span> <span class="nx">PHPUnit\Framework\TestCase</span><span class="p">;</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19"></a>
+<a id="__codelineno-14-20" name="__codelineno-14-20"></a><span class="c1">// laden van de klassen van de laag [dao] van versie 5</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxException.php"</span><span class="p">;</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxAdminData.php"</span><span class="p">;</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/TaxPayerData.php"</span><span class="p">;</span>
+<a id="__codelineno-14-24" name="__codelineno-14-24"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Entities/Database.php"</span><span class="p">;</span>
+<a id="__codelineno-14-25" name="__codelineno-14-25"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Utilities/Utilities.php"</span><span class="p">;</span>
+<a id="__codelineno-14-26" name="__codelineno-14-26"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/InterfaceDao.php"</span><span class="p">;</span>
+<a id="__codelineno-14-27" name="__codelineno-14-27"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/TraitDao.php"</span><span class="p">;</span>
+<a id="__codelineno-14-28" name="__codelineno-14-28"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/DaoTaxWithTaxAdminDataInDatabase.php"</span><span class="p">;</span>
+<a id="__codelineno-14-29" name="__codelineno-14-29"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/InterfaceDao4TransferAdminData2Database.php"</span><span class="p">;</span>
+<a id="__codelineno-14-30" name="__codelineno-14-30"></a><span class="k">require_once</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../../version-05/Dao/DaoTransferAdminDataFromJsonFile2Database.php"</span><span class="p">;</span>
+<a id="__codelineno-14-31" name="__codelineno-14-31"></a>
+<a id="__codelineno-14-32" name="__codelineno-14-32"></a><span class="k">final</span> <span class="k">class</span> <span class="nc">DaoTest</span> <span class="k">extends</span> <span class="nx">TestCase</span>
+<a id="__codelineno-14-33" name="__codelineno-14-33"></a><span class="p">{</span>
+<a id="__codelineno-14-34" name="__codelineno-14-34"></a>    <span class="c1">// de gegevensmap van versie 6</span>
+<a id="__codelineno-14-35" name="__codelineno-14-35"></a>    <span class="k">private</span> <span class="k">const</span> <span class="no">string</span> <span class="nx">DATA</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s2">"/../Data"</span><span class="p">;</span>
+<a id="__codelineno-14-36" name="__codelineno-14-36"></a>    <span class="c1">// de geteste laag [dao]</span>
+<a id="__codelineno-14-37" name="__codelineno-14-37"></a>    <span class="k">private</span> <span class="nx">InterfaceDao</span> <span class="nv">$dao</span><span class="p">;</span>
+<a id="__codelineno-14-38" name="__codelineno-14-38"></a>    <span class="c1">// een tijdelijk bestand voor de fouten</span>
+<a id="__codelineno-14-39" name="__codelineno-14-39"></a>    <span class="k">private</span> <span class="nx">string</span> <span class="nv">$errorsFilename</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen</p>
+<ul>
+<li>Regels 21–30: definitie van de testomgeving: de klassen van de laag <em>[dao]</em> van versie 5 worden geladen;</li>
+<li>regel 35: de testgegevens komen uit versie 6, met name uit het bestand <em>[database.json]</em> van de PostgreSQL-database.</li>
+</ul>
+<p>De testmethoden zijn die van versie 5, op één uitzondering na. Het bestand <em>[database-incomplete.json]</em> in de map <em>[Tests/data]</em> is het bestand van versie 5, aangepast voor de PostgreSQL-database. Het testgeval “onjuist wachtwoord” uit versie 5 is echter vervangen door het testgeval “gebruiker bestaat niet”:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-92"> 92</a></span>
+<span class="normal"><a href="#__codelineno-15-93"> 93</a></span>
+<span class="normal"><a href="#__codelineno-15-94"> 94</a></span>
+<span class="normal"><a href="#__codelineno-15-95"> 95</a></span>
+<span class="normal"><a href="#__codelineno-15-96"> 96</a></span>
+<span class="normal"><a href="#__codelineno-15-97"> 97</a></span>
+<span class="normal"><a href="#__codelineno-15-98"> 98</a></span>
+<span class="normal"><a href="#__codelineno-15-99"> 99</a></span>
+<span class="normal"><a href="#__codelineno-15-100">100</a></span>
+<span class="normal"><a href="#__codelineno-15-101">101</a></span>
+<span class="normal"><a href="#__codelineno-15-102">102</a></span>
+<span class="normal"><a href="#__codelineno-15-103">103</a></span>
+<span class="normal"><a href="#__codelineno-15-104">104</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-92" name="__codelineno-15-92"></a><span class="x">    // onjuiste beschrijvingen van de database</span>
+<a id="__codelineno-15-93" name="__codelineno-15-93"></a><span class="x">    public static function invalidDatabases(): array</span>
+<a id="__codelineno-15-94" name="__codelineno-15-94"></a><span class="x">    {</span>
+<a id="__codelineno-15-95" name="__codelineno-15-95"></a><span class="x">        // [bestandsnaam, verwachte foutcode]</span>
+<a id="__codelineno-15-96" name="__codelineno-15-96"></a><span class="x">        return [</span>
+<a id="__codelineno-15-97" name="__codelineno-15-97"></a><span class="x">            "non-existent file" =&gt; ["nonexistent.json", 15],</span>
+<a id="__codelineno-15-98" name="__codelineno-15-98"></a><span class="x">            "missing key" =&gt; ["database-incomplete.json", 21],</span>
+<a id="__codelineno-15-99" name="__codelineno-15-99"></a><span class="x">            // met PostgreSQL testen we een niet-bestaande gebruiker in plaats van een verkeerd wachtwoord:</span>
+<a id="__codelineno-15-100" name="__codelineno-15-100"></a><span class="x">            // als de server lokale verbindingen vertrouwt (methode [trust]), controleert hij de</span>
+<a id="__codelineno-15-101" name="__codelineno-15-101"></a><span class="x">            // wachtwoorden niet, maar weigert hij altijd een gebruiker die hij niet kent</span>
+<a id="__codelineno-15-102" name="__codelineno-15-102"></a><span class="x">            "non-existent user" =&gt; ["database-nonexistent-user.json", 30],</span>
+<a id="__codelineno-15-103" name="__codelineno-15-103"></a><span class="x">        ];</span>
+<a id="__codelineno-15-104" name="__codelineno-15-104"></a><span class="x">    }</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Regel 102: het bestand <em>[database-nonexistent-user.json]</em> beschrijft de database met een gebruiker met de naam <em>[unknown]</em>, die PostgreSQL niet kent. De verbinding mislukt en de laag <em>[dao]</em> genereert een <em>[TaxException]</em> met code 30.</li>
+</ul>
+<p>Waarom deze wijziging? Voor elk verbindingstype kiest een PostgreSQL-server een authenticatiemethode die is opgegeven in het configuratiebestand <em>[pg_hba.conf]</em> (in de gegevensmap van PostgreSQL, <em>[&lt;laragon&gt;/data/postgresql-NN]</em> bij [Laragon]). De methode <em>[scram-sha-256]</em> controleert het wachtwoord. De methode <em>[trust]</em> vertrouwt daarentegen de client: de verbinding wordt geaccepteerd zonder het wachtwoord te controleren, mits de gebruiker bestaat. Dit is de methode die wordt gebruikt door de PostgreSQL-installatie die <em>[Laragon]</em> aanmaakt voor verbindingen vanaf de lokale machine, wat verklaart waarom de superuser <em>[postgres]</em> geen wachtwoord heeft. Met deze configuratie wordt een onjuist wachtwoord geaccepteerd: de test “onjuist wachtwoord” zou mislukken, omdat de verwachte exception niet wordt gegenereerd. Een niet-bestaande gebruiker wordt daarentegen altijd de toegang geweigerd, ongeacht de authenticatiemethode: de test werkt op alle installaties. De methode <em>[trust]</em> is handig op een ontwikkelmachine; op een productieserver mag ze uiteraard niet worden gebruikt.</p>
+<h3 id="1462-de-laag-business-testen">14.6.2. <span style="color: #4f81bd"><span style="color: #1f4d78">De laag </span><em>[business]</em><span style="color: #1f4d78"> testen</span></span></h3>
+<p>Ook de test <em>[Tests/BusinessTest.php]</em> is die van versie 5, met een aangepaste omgeving:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-17">17</a></span>
+<span class="normal"><a href="#__codelineno-16-18">18</a></span>
+<span class="normal"><a href="#__codelineno-16-19">19</a></span>
+<span class="normal"><a href="#__codelineno-16-20">20</a></span>
+<span class="normal"><a href="#__codelineno-16-21">21</a></span>
+<span class="normal"><a href="#__codelineno-16-22">22</a></span>
+<span class="normal"><a href="#__codelineno-16-23">23</a></span>
+<span class="normal"><a href="#__codelineno-16-24">24</a></span>
+<span class="normal"><a href="#__codelineno-16-25">25</a></span>
+<span class="normal"><a href="#__codelineno-16-26">26</a></span>
+<span class="normal"><a href="#__codelineno-16-27">27</a></span>
+<span class="normal"><a href="#__codelineno-16-28">28</a></span>
+<span class="normal"><a href="#__codelineno-16-29">29</a></span>
+<span class="normal"><a href="#__codelineno-16-30">30</a></span>
+<span class="normal"><a href="#__codelineno-16-31">31</a></span>
+<span class="normal"><a href="#__codelineno-16-32">32</a></span>
+<span class="normal"><a href="#__codelineno-16-33">33</a></span>
+<span class="normal"><a href="#__codelineno-16-34">34</a></span>
+<span class="normal"><a href="#__codelineno-16-35">35</a></span>
+<span class="normal"><a href="#__codelineno-16-36">36</a></span>
+<span class="normal"><a href="#__codelineno-16-37">37</a></span>
+<span class="normal"><a href="#__codelineno-16-38">38</a></span>
+<span class="normal"><a href="#__codelineno-16-39">39</a></span>
+<span class="normal"><a href="#__codelineno-16-40">40</a></span>
+<span class="normal"><a href="#__codelineno-16-41">41</a></span>
+<span class="normal"><a href="#__codelineno-16-42">42</a></span>
+<span class="normal"><a href="#__codelineno-16-43">43</a></span>
+<span class="normal"><a href="#__codelineno-16-44">44</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-17" name="__codelineno-16-17"></a><span class="x">// laden van de klassen van de lagen [dao] en [business] van versie 5</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18"></a><span class="x">require_once __DIR__ . "/../../version-05/Entities/TaxException.php";</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19"></a><span class="x">require_once __DIR__ . "/../../version-05/Entities/TaxAdminData.php";</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20"></a><span class="x">require_once __DIR__ . "/../../version-05/Entities/TaxPayerData.php";</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21"></a><span class="x">require_once __DIR__ . "/../../version-05/Entities/Database.php";</span>
+<a id="__codelineno-16-22" name="__codelineno-16-22"></a><span class="x">require_once __DIR__ . "/../../version-05/Utilities/Utilities.php";</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23"></a><span class="x">require_once __DIR__ . "/../../version-05/Dao/InterfaceDao.php";</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24"></a><span class="x">require_once __DIR__ . "/../../version-05/Dao/TraitDao.php";</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25"></a><span class="x">require_once __DIR__ . "/../../version-05/Dao/DaoTaxWithTaxAdminDataInDatabase.php";</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26"></a><span class="x">require_once __DIR__ . "/../../version-05/Business/InterfaceBusiness.php";</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27"></a><span class="x">require_once __DIR__ . "/../../version-05/Business/Business.php";</span>
+<a id="__codelineno-16-28" name="__codelineno-16-28"></a>
+<a id="__codelineno-16-29" name="__codelineno-16-29"></a><span class="x">final class BusinessTest extends TestCase</span>
+<a id="__codelineno-16-30" name="__codelineno-16-30"></a><span class="x">{</span>
+<a id="__codelineno-16-31" name="__codelineno-16-31"></a><span class="x">    // de gegevensmap van versie 6</span>
+<a id="__codelineno-16-32" name="__codelineno-16-32"></a><span class="x">    private const string DATA = __DIR__ . "/../Data";</span>
+<a id="__codelineno-16-33" name="__codelineno-16-33"></a><span class="x">    // de geteste laag [business]</span>
+<a id="__codelineno-16-34" name="__codelineno-16-34"></a><span class="x">    private InterfaceBusiness $business;</span>
+<a id="__codelineno-16-35" name="__codelineno-16-35"></a>
+<a id="__codelineno-16-36" name="__codelineno-16-36"></a><span class="x">    // uitgevoerd vóór elke test</span>
+<a id="__codelineno-16-37" name="__codelineno-16-37"></a><span class="x">    #[\Override]</span>
+<a id="__codelineno-16-38" name="__codelineno-16-38"></a><span class="x">    protected function setUp(): void</span>
+<a id="__codelineno-16-39" name="__codelineno-16-39"></a><span class="x">    {</span>
+<a id="__codelineno-16-40" name="__codelineno-16-40"></a><span class="x">        // aanmaak van de laag [dao]</span>
+<a id="__codelineno-16-41" name="__codelineno-16-41"></a><span class="x">        $dao = new DaoTaxWithTaxAdminDataInDatabase(self::DATA . "/database.json");</span>
+<a id="__codelineno-16-42" name="__codelineno-16-42"></a><span class="x">        // aanmaak van de laag [business]</span>
+<a id="__codelineno-16-43" name="__codelineno-16-43"></a><span class="x">        $this-&gt;business = new Business($dao);</span>
+<a id="__codelineno-16-44" name="__codelineno-16-44"></a><span class="x">    }</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="1463-de-tests-uitvoeren">14.6.3. <span style="color: #1f4d78">De tests uitvoeren</span></h3>
+<p>Het DBMS PostgreSQL moet zijn gestart. De testresultaten zijn als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-17-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-17-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-17-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-17-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-17-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-17-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-17-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-17-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-17-10">10</a></span>
+<span class="normal"><a href="#__codelineno-17-11">11</a></span>
+<span class="normal"><a href="#__codelineno-17-12">12</a></span>
+<span class="normal"><a href="#__codelineno-17-13">13</a></span>
+<span class="normal"><a href="#__codelineno-17-14">14</a></span>
+<span class="normal"><a href="#__codelineno-17-15">15</a></span>
+<span class="normal"><a href="#__codelineno-17-16">16</a></span>
+<span class="normal"><a href="#__codelineno-17-17">17</a></span>
+<span class="normal"><a href="#__codelineno-17-18">18</a></span>
+<span class="normal"><a href="#__codelineno-17-19">19</a></span>
+<span class="normal"><a href="#__codelineno-17-20">20</a></span>
+<span class="normal"><a href="#__codelineno-17-21">21</a></span>
+<span class="normal"><a href="#__codelineno-17-22">22</a></span>
+<span class="normal"><a href="#__codelineno-17-23">23</a></span>
+<span class="normal"><a href="#__codelineno-17-24">24</a></span>
+<span class="normal"><a href="#__codelineno-17-25">25</a></span>
+<span class="normal"><a href="#__codelineno-17-26">26</a></span>
+<span class="normal"><a href="#__codelineno-17-27">27</a></span>
+<span class="normal"><a href="#__codelineno-17-28">28</a></span>
+<span class="normal"><a href="#__codelineno-17-29">29</a></span>
+<span class="normal"><a href="#__codelineno-17-30">30</a></span>
+<span class="normal"><a href="#__codelineno-17-31">31</a></span>
+<span class="normal"><a href="#__codelineno-17-32">32</a></span>
+<span class="normal"><a href="#__codelineno-17-33">33</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a>&gt; php vendor/bin/phpunit scripts-console/tax/version-06/Tests --testdox
+<a id="__codelineno-17-2" name="__codelineno-17-2"></a>PHPUnit 12.5.37 by Sebastian Bergmann and contributors.
+<a id="__codelineno-17-3" name="__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4"></a>Runtime:       PHP 8.5.11
+<a id="__codelineno-17-5" name="__codelineno-17-5"></a>Configuration: /home/claude/php8/php8-oct-2026/phpunit.xml
+<a id="__codelineno-17-6" name="__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7"></a>..................                                                18 / 18 (100%)
+<a id="__codelineno-17-8" name="__codelineno-17-8"></a>
+<a id="__codelineno-17-9" name="__codelineno-17-9"></a>Time: 00:00.558, Memory: 16.00 MB
+<a id="__codelineno-17-10" name="__codelineno-17-10"></a>
+<a id="__codelineno-17-11" name="__codelineno-17-11"></a>Business (Application\Tests\Business)
+<a id="__codelineno-17-12" name="__codelineno-17-12"></a> ✔ Calculate tax with data set "couple, 2 children, 55555"
+<a id="__codelineno-17-13" name="__codelineno-17-13"></a> ✔ Calculate tax with data set "couple, 2 children, 50000"
+<a id="__codelineno-17-14" name="__codelineno-17-14"></a> ✔ Calculate tax with data set "couple, 3 children, 50000"
+<a id="__codelineno-17-15" name="__codelineno-17-15"></a> ✔ Calculate tax with data set "single, 2 children, 100000"
+<a id="__codelineno-17-16" name="__codelineno-17-16"></a> ✔ Calculate tax with data set "single, 3 children, 100000"
+<a id="__codelineno-17-17" name="__codelineno-17-17"></a> ✔ Calculate tax with data set "couple, 3 children, 100000"
+<a id="__codelineno-17-18" name="__codelineno-17-18"></a> ✔ Calculate tax with data set "couple, 5 children, 100000"
+<a id="__codelineno-17-19" name="__codelineno-17-19"></a> ✔ Calculate tax with data set "single, 0 children, 100000"
+<a id="__codelineno-17-20" name="__codelineno-17-20"></a> ✔ Calculate tax with data set "couple, 2 children, 30000"
+<a id="__codelineno-17-21" name="__codelineno-17-21"></a> ✔ Calculate tax with data set "single, 0 children, 200000"
+<a id="__codelineno-17-22" name="__codelineno-17-22"></a> ✔ Calculate tax with data set "couple, 3 children, 200000"
+<a id="__codelineno-17-23" name="__codelineno-17-23"></a>
+<a id="__codelineno-17-24" name="__codelineno-17-24"></a>Dao (Application\Tests\Dao)
+<a id="__codelineno-17-25" name="__codelineno-17-25"></a> ✔ Tax admin data
+<a id="__codelineno-17-26" name="__codelineno-17-26"></a> ✔ Transfer
+<a id="__codelineno-17-27" name="__codelineno-17-27"></a> ✔ Invalid databases with data set "non-existent file"
+<a id="__codelineno-17-28" name="__codelineno-17-28"></a> ✔ Invalid databases with data set "missing key"
+<a id="__codelineno-17-29" name="__codelineno-17-29"></a> ✔ Invalid databases with data set "non-existent user"
+<a id="__codelineno-17-30" name="__codelineno-17-30"></a> ✔ Tax payers data
+<a id="__codelineno-17-31" name="__codelineno-17-31"></a> ✔ Non existent tax payers data
+<a id="__codelineno-17-32" name="__codelineno-17-32"></a>
+<a id="__codelineno-17-33" name="__codelineno-17-33"></a>OK (18 tests, 49 assertions)
+</code></pre></div></td></tr></table></div>
+<p>Alle 18 tests zijn geslaagd, met een PostgreSQL-database in plaats van een MySQL-database. De weddenschap aan het begin van het hoofdstuk is gewonnen: de overstap van MySQL naar PostgreSQL vereiste geen enkele wijziging in de klassen van de applicatie, alleen een nieuwe beschrijving van de database in het bestand <em>[database.json]</em>. We moeten echter erkennen dat we de kolomnamen en de code van de SQL-scripts voor het aanmaken van de databases hebben moeten aanpassen, en dat onze SQL-opdrachten heel eenvoudig bleven (<em>[select]</em>, <em>[insert]</em>, <em>[delete]</em>).</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus, geschreven door de AI <strong>Claude</strong> van Anthropic in opdracht van <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
